@@ -27,7 +27,7 @@ jobs:
           cp index.html www/index.html
 
       - name: Install Capacitor
-        run: npm ci
+        run: npm install
 
       - name: Add Android platform
         run: |

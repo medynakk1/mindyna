@@ -1,0 +1,2411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Mindyna — seu espaço (Beta)</title>
+<style>
+:root{
+  --bg:#0d0e12;--panel:#15171e;--panel2:#1b1e27;--line:#292c37;
+  --muted:#9295a4;--text:#f1f1f5;--accent:#A78BFA;--accent-light:#C4B5FD;--accent2:#8B5CF6;
+  --green:#8bd8b0;--red:#ff9292;--yellow:#f0c987;
+  --ui-scale:1
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:calc(15px * var(--ui-scale))/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;zoom:var(--ui-scale)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{display:flex;min-height:100vh}
+.side{width:235px;border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;gap:26px;background:#101116;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px;font-size:20px;font-weight:750;letter-spacing:-.7px;color:var(--accent-light)}
+.logo{width:34px;height:34px;border-radius:11px;background:#262138;color:var(--accent);display:grid;place-items:center;font-size:19px}
+.nav-label{font-size:10px;color:#666a78;letter-spacing:1.5px;padding:0 11px;margin-bottom:8px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;color:#a5a7b3;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;transition:.15s}
+.nav button:hover,.nav button.active{background:#22202e;color:var(--accent-light)}
+.nav button.active{box-shadow:inset 2px 0 var(--accent)}
+.nav .ico{width:18px;text-align:center;color:var(--accent)}
+.side-foot{margin-top:auto;padding:13px;color:#777b89;font-size:12px}
+.main{flex:1;max-width:1280px;margin:auto;padding:35px 44px 60px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:16px}
+.eyebrow{font-size:11px;letter-spacing:1.7px;color:var(--accent);font-weight:700}
+.top h1{font-size:28px;letter-spacing:-1px;margin:4px 0 0;color:var(--accent-light)}
+.date{color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(120deg,#211d30,#171821 70%);border:1px solid #322c46;border-radius:18px;padding:27px 30px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero:after{content:'✳';position:absolute;right:35px;top:2px;font-size:110px;color:#a78bfa12;pointer-events:none}
+.hero h2{font-size:23px;letter-spacing:-.6px;margin:5px 0;color:var(--accent-light)}
+.hero p{margin:4px 0 0;color:#a7a5b4}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
+.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;gap:8px}
+.stat-title{color:var(--accent-light);font-weight:500}
+.stat-icon{color:var(--accent);font-size:17px}
+.stat-num{font-size:24px;font-weight:700;letter-spacing:-.7px;margin:12px 0 2px;color:var(--text)}
+.stat-sub{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px;gap:12px;flex-wrap:wrap}
+.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px;color:var(--accent-light)}
+.section-head small{color:var(--muted)}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.two-eq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.habit{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #252832}
+.habit:last-child{border:0}
+.check{width:22px;height:22px;border:1px solid #494b59;border-radius:7px;background:transparent;color:#101014;display:grid;place-items:center;padding:0;flex-shrink:0;transition:.15s}
+.check.done{background:var(--accent2);border-color:var(--accent)}
+.status-dot{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;flex-shrink:0;border:1px solid var(--line);color:var(--muted);background:#101116}
+.status-dot.progress{border-color:#5b4d8a;color:var(--accent);background:#241f35}
+.status-dot.done{background:var(--accent2);border-color:var(--accent);color:#f8f5ff;font-weight:700}
+.habit strong{font-size:13px;font-weight:550;color:var(--text)}
+.habit small{display:block;color:var(--muted);font-size:11px}
+.habit .grow{flex:1;min-width:0}
+.pill{font-size:10px;color:var(--accent-light);background:#272238;border-radius:20px;padding:4px 8px;white-space:nowrap}
+.pill.green{color:#0f2419;background:var(--green)}
+.pill.red{color:#2e1111;background:var(--red)}
+.pill.yellow{color:#2a1f0a;background:var(--yellow)}
+.pill.muted{color:var(--muted);background:#20232d}
+.progress{height:6px;background:#292c36;border-radius:20px;overflow:hidden;margin-top:9px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:20px;transition:width .25s ease}
+.water-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 12px;font-size:12px;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent-light)}
+.btn.primary{background:var(--accent2);color:#f8f5ff;border-color:var(--accent);font-weight:650}
+.btn.primary:hover{background:var(--accent);color:#14111d}
+.btn.danger{border-color:#523034;color:var(--red)}
+.btn.danger:hover{border-color:var(--red);background:#2a1a1d}
+.btn.sm{padding:5px 9px;font-size:11px}
+.view{display:none}
+.view.active{display:block}
+.ret-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.goal{display:flex;gap:12px;align-items:flex-start}
+.goal .goal-icon{width:36px;height:36px;flex:none;border-radius:11px;background:#272238;color:var(--accent);display:grid;place-items:center}
+.goal-info{flex:1}
+.goal-info strong{font-size:13px;color:var(--accent-light)}
+.goal-line{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin-top:10px;align-items:center}
+.goal-line b{color:var(--accent-light);font-weight:600}
+.goal-edit{width:64px;background:#101116;border:1px solid var(--line);border-radius:7px;padding:4px 6px;color:var(--text);font-size:12px}
+.metric{font-size:26px;font-weight:700;margin:6px 0;color:var(--text)}
+.muted{color:var(--muted)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.reflection{width:100%;min-height:110px;resize:vertical;background:#101116;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);outline:none;margin-top:8px}
+.reflection:focus,.goal-edit:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none}
+.empty-note{color:var(--muted);font-size:12px}
+.toast{position:fixed;bottom:20px;right:20px;background:#252136;border:1px solid #4c426b;color:var(--accent-light);padding:10px 15px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:none}
+.mobile-nav{display:none}
+
+/* Mind Finance */
+.fin-tabs{display:flex;gap:6px;flex-wrap:wrap;background:#101116;border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:20px}
+.fin-tabs button{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;transition:.15s}
+.fin-tabs button:hover{color:var(--text)}
+.fin-tabs button.active{background:#252136;color:var(--accent-light);font-weight:650}
+.fin-sub{display:none}
+.fin-sub.active{display:block}
+.currency-switch{display:inline-flex;background:#101116;border:1px solid var(--line);border-radius:9px;padding:3px}
+.currency-switch button{border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:6px;font-size:12px;font-weight:600}
+.currency-switch button.active{background:var(--accent2);color:#f8f5ff}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--accent);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 8px;border-bottom:1px solid #222530;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.td-actions{display:flex;gap:6px;flex-wrap:nowrap}
+.empty-state{text-align:center;padding:36px 20px;color:var(--muted)}
+.empty-state .ico{font-size:32px;color:var(--accent);opacity:.65;margin-bottom:8px}
+.empty-state h3{margin:0 0 6px;color:var(--accent-light);font-size:15px}
+.empty-state p{margin:0 0 14px;font-size:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:5px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:11px;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{background:#101116;border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--text);font-size:13px;width:100%}
+.legend-list{display:grid;gap:8px;margin-top:12px}
+.legend-item{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.legend-left{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chart-box{width:100%;min-height:200px;display:flex;align-items:center;justify-content:center}
+.modal-backdrop{position:fixed;inset:0;background:#000000a8;display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--panel);border:1px solid #353848;border-radius:16px;padding:22px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-head h3{margin:0;font-size:17px;color:var(--accent-light)}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.inline-goal{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.summary-list{display:grid;gap:9px;margin-top:6px}
+.summary-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid #222530}
+.summary-row:last-child{border:0}
+
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .two,.two-eq{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  body{font-size:13.2px;--mob-scale:var(--ui-scale)}
+  .shell{display:block}
+  .side{display:none}
+  .main{padding:14px 12px calc(78px + env(safe-area-inset-bottom, 0px))}
+  .top{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+  .top h1{font-size:20px;line-height:1.15}
+  .eyebrow{font-size:10px;letter-spacing:1.3px}
+  .date{font-size:10px;max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .settings-btn{width:32px;height:32px;font-size:15px}
+  .hero{padding:15px 16px;border-radius:14px;margin-bottom:14px}
+  .hero:after{font-size:74px;right:16px;top:6px}
+  .hero h2{font-size:17px}
+  .hero p{font-size:13px}
+  .section-head{margin:18px 0 9px}
+  .section-head h2{font-size:15px}
+  .grid,.grid-3,.form-grid{grid-template-columns:1fr;gap:9px}
+  .ret-grid{grid-template-columns:1fr;gap:9px}
+  .card{padding:12px;border-radius:12px}
+  .stat-num{font-size:19px;margin:8px 0 2px}
+  .metric{font-size:21px}
+  .btn{min-height:34px;padding:6px 10px;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center}
+  .btn.sm{min-height:30px;padding:4px 8px;font-size:10.5px}
+  .fin-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%;padding:3px}
+  .fin-tabs button{padding:7px 3px;font-size:10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .td-actions{flex-wrap:wrap}
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal{max-width:100%;max-height:90vh;border-radius:18px 18px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom, 0px))}
+  .mobile-nav{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    position:fixed;
+    left:0;right:0;bottom:0;
+    background:#101116f5;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:4px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    gap:2px;
+    z-index:25
+  }
+  .mobile-nav button{
+    border:0;
+    background:transparent;
+    color:#8e92a2;
+    font-size:10px;
+    font-weight:500;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    min-height:44px;
+    border-radius:10px;
+    transition:.15s
+  }
+  .mobile-nav button.active{
+    color:var(--accent-light);
+    background:#231f33;
+    font-weight:650
+  }
+  .mobile-nav button.active span{
+    color:var(--accent);
+    transform:translateY(-1px)
+  }
+  .mobile-nav span{font-size:16px;line-height:1;transition:.15s}
+  .toast{bottom:calc(66px + env(safe-area-inset-bottom, 0px));left:12px;right:12px;text-align:center;font-size:12px}
+}
+
+.settings-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--accent-light);display:grid;place-items:center;font-size:17px;flex-shrink:0;transition:.15s}
+.settings-btn:hover{border-color:var(--accent);background:#22202e;color:#fff}
+.settings-section{padding:12px 0;border-bottom:1px solid #252832}
+.settings-section:last-child{border-bottom:0}
+.settings-section h4{margin:0 0 6px;font-size:13px;color:var(--accent-light)}
+.settings-section p{margin:0 0 10px;font-size:12px;color:var(--muted)}
+.settings-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.settings-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;font-size:13px}
+.settings-toggle input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent2);cursor:pointer}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.settings-mini-field{display:grid;gap:4px;font-size:11px;color:var(--muted)}
+.settings-mini-field input,.settings-mini-field select{background:#101116;border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:var(--text);font-size:12px;width:100%;min-height:34px;color-scheme:dark}
+.time-picker-row{display:flex;gap:8px;align-items:center;position:relative}
+.time-picker-btn{flex:1;display:flex;justify-content:space-between;align-items:center;background:#101116;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--text);font-size:13px;min-height:36px;text-align:left}
+.time-picker-btn:hover,.time-picker-btn:focus{border-color:var(--accent);outline:none}
+.time-picker-popover{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(340px,92vw);background:var(--panel);border:1px solid #4c426b;border-radius:14px;padding:14px;box-shadow:0 18px 40px #000000b8}
+.time-picker-popover.open{display:block}
+.time-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.time-quick-btn{border:1px solid var(--line);background:#101116;color:var(--accent-light);border-radius:8px;padding:6px 4px;font-size:12px}
+.time-quick-btn.active,.time-quick-btn:hover{background:var(--accent2);color:#fff;border-color:var(--accent)}
+.time-wheel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.time-wheel-col label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.time-wheel-col select{width:100%;background:#101116;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--text);font-size:13px;color-scheme:dark}
+.settings-mini-field input:focus{border-color:var(--accent);outline:none}
+.settings-anchor-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.settings-anchor-bar a{font-size:11px;color:var(--accent-light);background:#1b1e27;border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-decoration:none}
+.settings-anchor-bar a:hover{border-color:var(--accent)}
+@media(max-width:640px){.settings-grid{grid-template-columns:1fr}}
+
+.auth-gate{position:fixed;inset:0;background:radial-gradient(circle at 20% 15%,#262138 0%,#0d0e12 60%);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
+.auth-locked .shell,.auth-locked .mobile-nav{display:none!important}
+.auth-gate.open{display:flex}
+.auth-card{width:100%;max-width:430px;background:var(--panel);border:1px solid #353848;border-radius:18px;padding:24px;box-shadow:0 24px 60px #000000b8}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#101116;border:1px solid var(--line);border-radius:10px;padding:4px;margin:14px 0 18px}
+.auth-tabs button{border:0;background:transparent;color:var(--muted);padding:8px;border-radius:7px;font-size:13px;font-weight:600}
+.auth-tabs button.active{background:var(--accent2);color:#fff}
+.auth-rules{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12px;display:grid;gap:4px}
+.auth-rules li.ok{color:var(--green)}
+.auth-error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}
+.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;font-size:11px;color:var(--muted)}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="auth-locked">
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="logo">✳</div>mindyna. <span class="pill" style="font-size:10px;padding:2px 7px;margin-left:auto">BETA</span></div>
+    <div>
+      <div class="nav-label">ESPAÇO PESSOAL</div>
+      <nav class="nav">
+        <button class="active" data-view="home"><span class="ico">⌂</span> Visão geral</button>
+        <button data-view="goals"><span class="ico">◎</span> Metas</button>
+        <button data-view="retrospective"><span class="ico">◷</span> Retrospectiva</button>
+        <button data-view="finance"><span class="ico">◈</span> Mindyna Finance</button>
+      </nav>
+    </div>
+    <div class="side-foot">Versão Beta · Pequenos passos. Mudanças reais.</div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <div class="eyebrow" id="pageEyebrow">SEU ESPAÇO PESSOAL</div>
+        <h1 id="pageTitle">Visão geral</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px"><div class="date" id="today"></div><button class="settings-btn" id="openSettingsBtn" data-action="open-settings" title="Configurações e backup" aria-label="Configurações e backup">⚙</button>
+<span class="pill muted" id="cloudSyncBadge" title="Estado da sincronização com o Supabase">Nuvem: local</span>
+<button class="btn sm" id="lockAccountBtn" data-action="lock-account" title="Bloquear ou trocar conta">Sair</button></div>
+    </header>
+
+    <!-- HOME -->
+    <section class="view active" id="home">
+      <div class="hero">
+        <div class="eyebrow">NADA COMO UM DIA APÓS O OUTRO</div>
+        <p>Progresso, não perfeição.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="stat-head"><span class="stat-title">Hábitos concluídos</span> <span class="stat-icon">◇</span></div>
+          <div class="stat-num" id="habitStat">0/3</div>
+          <div class="stat-sub">no dia de hoje</div>
+        </div>
+        <div class="card">
+          <div class="stat-head"><span class="stat-title">Água consumida</span> <span class="stat-icon">◉</span></div>
+          <div class="stat-num" id="waterStat">0 ml</div>
+          <div class="stat-sub" id="waterGoalSub">meta diária: 2.000 ml</div>
+        </div>
+        <div class="card">
+          <div class="stat-head"><span class="stat-title">Progresso de leitura</span> <span class="stat-icon">▤</span></div>
+          <div class="stat-num" id="pagesStat">0/10</div>
+          <div class="stat-sub" id="pagesStatusSub">não iniciado</div>
+        </div>
+        <div class="card">
+          <div class="stat-head"><span class="stat-title">Progresso de estudos</span> <span class="stat-icon">⌁</span></div>
+          <div class="stat-num" id="studyStat">0/30 min</div>
+          <div class="stat-sub" id="studyStatusSub">não iniciado</div>
+        </div>
+      </div>
+
+      <div class="section-head" id="habits">
+        <h2>Rotina de hoje</h2>
+        <small id="habitDate"></small>
+      </div>
+      <div class="two">
+        <div class="card">
+          <div class="stat-head"><span class="stat-title">SEUS HÁBITOS</span> <span>HOJE</span></div>
+          <div id="habitList"></div>
+        </div>
+        <div class="card" id="water">
+          <div class="stat-head"><span class="stat-title">HIDRATAÇÃO</span> <span class="stat-icon">◉</span></div>
+          <div class="metric" id="waterBig">0 <span class="muted" style="font-size:13px">/ <span id="waterGoalText">2.000</span> ml</span></div>
+          <div class="progress"><span id="waterBar" style="width:0%"></span></div>
+          <div class="water-actions" style="justify-content:space-between">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" data-water="250">+250 ml</button>
+              <button class="btn" data-water="500">+500 ml</button>
+              <button class="btn" id="resetWater">Zerar</button>
+            </div>
+            <label class="inline-goal">Meta (ml):
+              <input class="goal-edit" type="number" step="100" min="100" id="dailyWaterGoal" aria-label="Meta diária de água">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" id="reading">
+        <h2>Leitura e estudos</h2>
+        <small>Fonte única de progresso — conclui o hábito automaticamente ao atingir a meta</small>
+      </div>
+      <div class="two">
+        <div class="card">
+          <div class="stat-head">
+            <span class="stat-title">LEITURA</span>
+            <span class="pill muted" id="readingBadge">não iniciado</span>
+          </div>
+          <div class="metric">
+            <span id="pageCount">0</span>
+            <span class="muted" style="font-size:13px">/ <span id="readingGoalText">10</span> páginas hoje</span>
+          </div>
+          <div class="progress"><span id="readingBar" style="width:0%"></span></div>
+          <div class="water-actions" style="justify-content:space-between">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" data-pages="5">+5 páginas</button>
+              <button class="btn" data-pages="10">+10 páginas</button>
+              <button class="btn" id="resetPages">Zerar</button>
+            </div>
+            <label class="inline-goal">Meta:
+              <input class="goal-edit" type="number" min="1" id="dailyReadingGoal" aria-label="Meta diária de leitura">
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="stat-head">
+            <span class="stat-title">ESTUDOS</span>
+            <span class="pill muted" id="studyBadge">não iniciado</span>
+          </div>
+          <div class="metric">
+            <span id="studyCount">0</span>
+            <span class="muted" style="font-size:13px">/ <span id="studyGoalText">30</span> minutos hoje</span>
+          </div>
+          <div class="progress"><span id="studyBar" style="width:0%"></span></div>
+          <div class="water-actions" style="justify-content:space-between">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" data-study="25">+25 min</button>
+              <button class="btn" data-study="50">+50 min</button>
+              <button class="btn" id="resetStudy">Zerar</button>
+            </div>
+            <label class="inline-goal">Meta:
+              <input class="goal-edit" type="number" min="1" id="dailyStudyGoal" aria-label="Meta diária de estudos">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="view" id="goals">
+      <div class="hero">
+        <div class="eyebrow">PLANEJAMENTO E FOCO</div>
+        <h2>Suas metas do mês.</h2>
+        <p>Ajuste seus alvos mensais e acompanhe o progresso de cada área em um só lugar.</p>
+      </div>
+      <div class="section-head"><h2>Metas do mês</h2><small id="goalsMonthLabel"></small></div>
+      <div class="ret-grid" id="goalList"></div>
+      <p class="empty-note" style="margin-top:15px">Os valores editados ficam salvos automaticamente no navegador.</p>
+    </section>
+
+    <!-- RETROSPECTIVE -->
+    <section class="view" id="retrospective">
+      <div class="hero">
+        <div class="eyebrow">OLHE PARA SUA EVOLUÇÃO</div>
+        <h2>Seu mês, em perspectiva.</h2>
+        <p>Revise os indicadores acumulados e registre suas observações.</p>
+      </div>
+      <div class="section-head"><h2>Indicadores do mês</h2><small id="monthLabel">Dados registrados neste navegador</small></div>
+      <div class="grid">
+        <div class="card"><div class="stat-head"><span class="stat-title">Treinos concluídos</span></div><div class="metric" id="retWorkouts">0</div><div class="stat-sub">meta mensal</div></div>
+        <div class="card"><div class="stat-head"><span class="stat-title">Páginas lidas</span></div><div class="metric" id="retPages">0</div><div class="stat-sub">meta mensal</div></div>
+        <div class="card"><div class="stat-head"><span class="stat-title">Minutos de estudo</span></div><div class="metric" id="retStudy">0</div><div class="stat-sub">meta mensal</div></div>
+        <div class="card"><div class="stat-head"><span class="stat-title">Água registrada</span></div><div class="metric" id="retWater">0 L</div><div class="stat-sub">meta mensal</div></div>
+      </div>
+      <div class="section-head"><h2>Reflexão mensal</h2><small>Suas observações ficam salvas automaticamente</small></div>
+      <div class="card">
+        <label for="reflection" class="muted" style="font-size:12px">O que funcionou bem? O que quero melhorar no próximo mês?</label>
+        <textarea id="reflection" class="reflection" placeholder="Escreva sua reflexão aqui..."></textarea>
+      </div>
+      <p class="empty-note" style="margin-top:15px">Os registros são armazenados localmente neste navegador. Histórico mantido separadamente por dia e por mês.</p>
+    </section>
+
+    <!-- MINDYNA FINANCE -->
+    <section class="view" id="finance">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div class="fin-tabs" id="finTabs" style="margin-bottom:0">
+          <button class="active" data-fintab="dashboard">Dashboard</button>
+          <button data-fintab="wallet">Carteira</button>
+          <button data-fintab="ops">Operações</button>
+          <button data-fintab="dividends">Proventos</button>
+          <button data-fintab="evolution">Evolução</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="muted" style="font-size:12px">Moeda de exibição:</span>
+          <div class="currency-switch" id="currencySwitch">
+            <button class="active" data-cur="BRL">BRL</button>
+            <button data-cur="USD">USD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. FINANCE DASHBOARD -->
+      <div class="fin-sub active" id="fin-dashboard">
+        <div class="grid">
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">Patrimônio total</span> <span class="stat-icon">◈</span></div>
+            <div class="stat-num" id="finTotalPatrimony">R$ 0,00</div>
+            <div class="stat-sub">valor de mercado + proventos</div>
+          </div>
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">Total investido</span> <span class="stat-icon">◫</span></div>
+            <div class="stat-num" id="finTotalInvested">R$ 0,00</div>
+            <div class="stat-sub">custo de aquisição em aberto</div>
+          </div>
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">Valor atual da carteira</span> <span class="stat-icon">◉</span></div>
+            <div class="stat-num" id="finMarketValue">R$ 0,00</div>
+            <div class="stat-sub" id="finAssetCount">0 ativos ativos</div>
+          </div>
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">Rentabilidade</span> <span class="stat-icon">↗</span></div>
+            <div class="stat-num" id="finReturnPct">0,00%</div>
+            <div class="stat-sub">sobre o total investido</div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:13px">
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">Lucro / prejuízo não realizado</span></div>
+            <div class="metric" id="finUnrealized">R$ 0,00</div>
+            <div class="stat-sub">posições abertas</div>
+          </div>
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">Lucro / prejuízo realizado</span></div>
+            <div class="metric" id="finRealized">R$ 0,00</div>
+            <div class="stat-sub">vendas registradas</div>
+          </div>
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">Proventos recebidos</span></div>
+            <div class="metric" id="finDividendsTotal">R$ 0,00</div>
+            <div class="stat-sub">acumulado em <span id="finDivCurLabel">BRL</span></div>
+          </div>
+        </div>
+
+        <div class="two" style="margin-top:16px">
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">EVOLUÇÃO PATRIMONIAL</span><span id="finEvoLabel">BRL</span></div>
+            <div class="chart-box" id="finEvoChartMini"></div>
+          </div>
+          <div class="card">
+            <div class="stat-head"><span class="stat-title">DISTRIBUIÇÃO POR CATEGORIA</span><span id="finDistLabel">BRL</span></div>
+            <div id="finDistChart"></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Últimas movimentações</h2>
+          <button class="btn primary sm" data-action="open-asset">+ Novo ativo</button>
+        </div>
+        <div class="card">
+          <div id="finRecentMoves"></div>
+        </div>
+      </div>
+
+      <!-- 2. WALLET -->
+      <div class="fin-sub" id="fin-wallet">
+        <div class="section-head" style="margin-top:4px">
+          <h2>Carteira de investimentos</h2>
+          <button class="btn primary" data-action="open-asset">+ Adicionar ativo</button>
+        </div>
+        <div class="card">
+          <div id="walletTableWrap"></div>
+        </div>
+      </div>
+
+      <!-- 3. OPERATIONS -->
+      <div class="fin-sub" id="fin-ops">
+        <div class="section-head" style="margin-top:4px">
+          <h2>Operações (Compras e Vendas)</h2>
+          <button class="btn primary" data-action="open-op">+ Registrar operação</button>
+        </div>
+        <div class="card">
+          <div id="opsTableWrap"></div>
+        </div>
+      </div>
+
+      <!-- 4. DIVIDENDS -->
+      <div class="fin-sub" id="fin-dividends">
+        <div class="section-head" style="margin-top:4px">
+          <h2>Proventos recebidos</h2>
+          <button class="btn primary" data-action="open-div">+ Registrar provento</button>
+        </div>
+        <div class="card">
+          <div id="divTableWrap"></div>
+        </div>
+      </div>
+
+      <!-- 5. EVOLUTION -->
+      <div class="fin-sub" id="fin-evolution">
+        <div class="section-head" style="margin-top:4px">
+          <h2>Evolução patrimonial</h2>
+          <button class="btn primary" data-action="record-snapshot">Registrar snapshot de hoje</button>
+        </div>
+        <div class="card">
+          <div class="stat-head"><span class="stat-title">HISTÓRICO DE PATRIMÔNIO (<span id="evoCurLabel">BRL</span>)</span></div>
+          <div class="chart-box" id="finEvoChartFull" style="min-height:260px"></div>
+        </div>
+        <div class="section-head"><h2>Snapshots salvos</h2></div>
+        <div class="card">
+          <div id="evoTableWrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-view="home"><span>⌂</span>Início</button>
+  <button data-view="goals"><span>◎</span>Metas</button>
+  <button data-view="retrospective"><span>◷</span>Retrospectiva</button>
+  <button data-view="finance"><span>◈</span>Finance</button>
+</nav>
+
+
+<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="brand" style="padding:0;margin-bottom:6px"><div class="logo">✳</div>mindyna. <span class="pill" style="font-size:10px;padding:2px 7px;margin-left:auto">CONTA</span></div>
+    <h2 id="authTitle" style="margin:6px 0 4px;font-size:20px;color:var(--accent-light)">Entre ou crie sua conta</h2>
+    <p class="muted" style="margin:0;font-size:12.5px">Nome único por conta e senha com letras maiúsculas e minúsculas. Sincronização ativa via Supabase entre PC e APK (com fila offline).</p>
+
+    <div class="auth-tabs" id="authTabs">
+      <button type="button" data-authmode="register">Criar conta</button>
+      <button type="button" data-authmode="login">Entrar</button>
+    </div>
+
+    <form id="authForm" novalidate>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="field">
+          <label for="authName">Nome (único) *</label>
+          <input id="authName" required autocomplete="username" placeholder="Ex.: Medyna">
+        </div>
+        <div class="field">
+          <label for="authPass">Senha *</label>
+          <input type="password" id="authPass" required autocomplete="new-password" placeholder="Mín. 6 chars, maiúscula e minúscula">
+        </div>
+        <div class="field" id="authConfirmWrap">
+          <label for="authPassConfirm">Repetir senha *</label>
+          <input type="password" id="authPassConfirm" required autocomplete="new-password" placeholder="Digite a senha novamente">
+        </div>
+      </div>
+
+      <ul class="auth-rules" id="authRules">
+        <li id="ruleCase">Pelo menos 1 letra maiúscula e 1 minúscula</li>
+        <li id="ruleLen">Pelo menos 6 caracteres</li>
+        <li id="ruleUnique">Nome ainda não cadastrado neste dispositivo</li>
+        <li id="ruleMatch">Confirmação igual à senha</li>
+      </ul>
+
+      <div class="auth-error" id="authError"></div>
+
+      <div class="modal-foot" style="margin-top:12px">
+        <button type="submit" class="btn primary" style="width:100%" id="authSubmitBtn">Criar conta e entrar</button>
+      </div>
+    </form>
+
+    <div class="auth-meta">
+      <span id="authAccountCount">Conta na nuvem (Supabase)</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Salvo</div>
+
+<!-- MODAL: ASSET -->
+<div class="modal-backdrop" id="assetModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="assetModalTitle">Adicionar ativo</h3>
+      <button class="btn sm" data-close="assetModal">✕</button>
+    </div>
+    <form id="assetForm">
+      <input type="hidden" id="assetId">
+      <div class="form-grid">
+        <div class="field">
+          <label>Nome do ativo *</label>
+          <input required id="aName" placeholder="Ex.: Tesouro Selic 2029">
+        </div>
+
+        <div class="field">
+          <label>Categoria *</label>
+          <select id="aCategory">
+            <option>Renda fixa</option>
+            <option>Fundos imobiliários</option>
+            <option>Ações</option>
+            <option>ETFs</option>
+            <option>Fundos de investimento</option>
+            <option>Outros</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Moeda *</label>
+          <select id="aCurrency">
+            <option value="BRL">BRL</option>
+            <option value="USD">USD</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Instituição / Corretora (opcional)</label>
+          <input id="aBroker" placeholder="Ex.: NuInvest, XP, Avenue">
+        </div>
+        <div class="field">
+          <label>Data de cadastro</label>
+          <input type="date" id="aDate">
+        </div>
+        <div class="field">
+          <label>Quantidade atual *</label>
+          <input required type="number" step="any" min="0" id="aQty" value="0">
+        </div>
+        <div class="field">
+          <label>Preço médio (opcional)</label>
+          <input type="number" step="any" min="0" id="aAvgPrice" placeholder="Usa o preço atual se vazio">
+        </div>
+        <div class="field full">
+          <label>Preço atual / cotação manual *</label>
+          <input required type="number" step="any" min="0" id="aCurrentPrice" value="0">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="assetModal">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar ativo</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: PRICE UPDATE -->
+<div class="modal-backdrop" id="priceModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="priceModalTitle">Atualizar cotação</h3>
+      <button class="btn sm" data-close="priceModal">✕</button>
+    </div>
+    <form id="priceForm">
+      <input type="hidden" id="pAssetId">
+      <div class="form-grid">
+        <div class="field">
+          <label>Novo preço *</label>
+          <input required type="number" step="any" min="0" id="pValue">
+        </div>
+        <div class="field">
+          <label>Data *</label>
+          <input required type="date" id="pDate">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="priceModal">Cancelar</button>
+        <button type="submit" class="btn primary">Atualizar preço</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ASSET DETAILS -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="detailModalTitle">Detalhes do ativo</h3>
+      <button class="btn sm" data-close="detailModal">✕</button>
+    </div>
+    <div id="detailModalBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" data-close="detailModal">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: OPERATION -->
+<div class="modal-backdrop" id="opModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Registrar operação</h3>
+      <button class="btn sm" data-close="opModal">✕</button>
+    </div>
+    <form id="opForm">
+      <div class="form-grid">
+        <div class="field full">
+          <label>Ativo *</label>
+          <select required id="oAssetId"></select>
+        </div>
+        <div class="field">
+          <label>Tipo *</label>
+          <select id="oType">
+            <option value="buy">Compra</option>
+            <option value="sell">Venda</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Data *</label>
+          <input required type="date" id="oDate">
+        </div>
+        <div class="field">
+          <label>Quantidade *</label>
+          <input required type="number" step="any" min="0.000001" id="oQty">
+        </div>
+        <div class="field">
+          <label>Preço unitário *</label>
+          <input required type="number" step="any" min="0" id="oPrice">
+        </div>
+        <div class="field full">
+          <label>Observação (opcional)</label>
+          <input id="oNote" placeholder="Ex.: Aporte mensal">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="opModal">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar operação</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: DIVIDEND -->
+<div class="modal-backdrop" id="divModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Registrar provento</h3>
+      <button class="btn sm" data-close="divModal">✕</button>
+    </div>
+    <form id="divForm">
+      <div class="form-grid">
+        <div class="field full">
+          <label>Ativo *</label>
+          <select required id="dAssetId"></select>
+        </div>
+        <div class="field">
+          <label>Tipo *</label>
+          <select id="dType">
+            <option>Dividendo</option>
+            <option>JCP</option>
+            <option>Rendimento</option>
+            <option>Cupom / Juros</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Data *</label>
+          <input required type="date" id="dDate">
+        </div>
+        <div class="field full">
+          <label>Valor total recebido *</label>
+          <input required type="number" step="any" min="0.01" id="dAmount">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="divModal">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar provento</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- MODAL: SETTINGS (SCROLL ÚNICO) -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal" style="max-width:580px;max-height:86vh;scroll-behavior:smooth">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:8px">
+        <h3 style="margin:0">Configurações</h3>
+        <span class="pill">BETA</span>
+      </div>
+      <button class="btn sm" data-close="settingsModal">✕</button>
+    </div>
+
+    <div class="settings-anchor-bar">
+      <a href="#cfg-perfil">Perfil</a>
+      <a href="#cfg-notificacoes">Notificações</a>
+      <a href="#cfg-aparencia">Aparência</a>
+      <a href="#cfg-dados">Dados e backup</a>
+    </div>
+
+    <div class="settings-section" id="cfg-perfil">
+      <h4>Perfil e espaço</h4>
+      <p>Personalize como o seu painel se apresenta no dia a dia.</p>
+      <div class="settings-grid">
+        <label class="settings-mini-field">Nome ou apelido
+          <input type="text" id="cfgUserName" placeholder="Ex.: Medyna">
+        </label>
+        <label class="settings-mini-field">Moeda padrão da carteira
+          <select id="cfgDefaultCurrency" style="background:#101116;border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:var(--text);font-size:12px">
+            <option value="BRL">BRL (R$)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-section" id="cfg-notificacoes">
+      <h4>Notificações</h4>
+      <p>Controle lembretes locais no navegador (quando permitido pelo sistema).</p>
+      <label class="settings-toggle">
+        <span>Ativar notificações do navegador</span>
+        <input type="checkbox" id="cfgNotifEnabled">
+      </label>
+      <label class="settings-toggle">
+        <span>Lembrete de hidratação durante o dia</span>
+        <input type="checkbox" id="cfgNotifWater">
+      </label>
+      <label class="settings-toggle">
+        <span>Lembrete de revisão de hábitos</span>
+        <input type="checkbox" id="cfgNotifHabit">
+      </label>
+      <div class="settings-grid">
+        <div class="settings-mini-field">
+          <span>Horário do lembrete diário</span>
+          <div class="time-picker-row">
+            <button type="button" class="time-picker-btn" id="cfgNotifTimeBtn" aria-haspopup="dialog" aria-expanded="false">
+              <span id="cfgNotifTimeDisplay">20:00</span>
+              <span class="muted" style="font-size:11px">alterar</span>
+            </button>
+            <input type="hidden" id="cfgNotifTime" value="20:00">
+          </div>
+          <div class="time-picker-popover" id="timePickerPopover" role="dialog" aria-label="Escolher horário">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <strong style="font-size:13px;color:var(--accent-light)">Escolher horário</strong>
+              <button type="button" class="btn sm" id="closeTimePickerBtn">✕</button>
+            </div>
+            <div class="muted" style="font-size:11px">Atalhos rápidos</div>
+            <div class="time-quick-grid" id="timeQuickGrid"></div>
+            <div class="time-wheel-grid">
+              <div class="time-wheel-col">
+                <label for="tpHour">Hora</label>
+                <select id="tpHour"></select>
+              </div>
+              <div class="time-wheel-col">
+                <label for="tpMinute">Minuto</label>
+                <select id="tpMinute"></select>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+              <button type="button" class="btn primary sm" id="applyTimePickerBtn">Confirmar</button>
+            </div>
+          </div>
+        </div>
+        <div class="settings-mini-field" style="justify-content:end">
+          <span>Status e teste</span>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="btn sm" data-action="test-notif">Enviar teste</button>
+            <span class="muted" id="cfgNotifPermLabel" style="font-size:11px">verificando...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section" id="cfg-aparencia">
+      <h4>Aparência e leitura</h4>
+      <p>Escala base ajustada para o mobile; use o seletor apenas para ajuste fino.</p>
+      <div class="settings-grid" style="margin-bottom:8px">
+        <label class="settings-mini-field">Escala da interface
+          <select id="cfgUiScale">
+            <option value="compact">Compacta (0.92x)</option>
+            <option value="standard" selected>Padrão (1.0x)</option>
+            <option value="comfortable">Confortável (1.08x)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-section" id="cfg-dados">
+      <h4>Backup, restauração e limpeza</h4>
+      <p>Salve uma cópia local em JSON (<code>mind_local_v03</code> e <code>mind_finance_v01</code>) ou limpe ativos encerrados zerados.</p>
+      <div class="settings-row">
+        <button class="btn primary" id="exportBackupBtn" data-action="export-backup">Exportar backup</button>
+        <button class="btn" id="importBackupBtn" data-action="import-backup">Importar backup</button>
+        <button class="btn danger" id="cleanClosedBtn" data-action="clean-closed">Limpar encerrados zerados</button>
+        <input type="file" id="importBackupInput" accept="application/json,.json" style="display:none">
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button type="button" class="btn primary" data-close="settingsModal">Concluir</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const AUTH_KEY = 'mind_accounts_v01';
+const SESSION_KEY = 'mind_session_v01';
+let authMode = 'register';
+
+function loadAccounts() {
+  try { return JSON.parse(localStorage.getItem(AUTH_KEY)) || []; } catch { return []; }
+}
+function saveAccounts(list) {
+  localStorage.setItem(AUTH_KEY, JSON.stringify(list));
+}
+function normalizeName(name) {
+  return String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+function validatePasswordPolicy(pw) {
+  const s = String(pw || '');
+  return {
+    hasUpper: /[A-ZÀ-Ü]/.test(s),
+    hasLower: /[a-zà-ü]/.test(s),
+    hasLen: s.length >= 6
+  };
+}
+async function hashPassword(nameKey, password, salt) {
+  const enc = new TextEncoder();
+  const data = enc.encode(`${salt}:${nameKey}:${password}`);
+  if (crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 2166136261;
+  const str = `${salt}:${nameKey}:${password}`;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16);
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  document.querySelectorAll('#authTabs button').forEach(b => b.classList.toggle('active', b.dataset.authmode === mode));
+  const isReg = mode === 'register';
+  document.getElementById('authConfirmWrap').style.display = isReg ? '' : 'none';
+  document.getElementById('authRules').style.display = isReg ? '' : 'none';
+  document.getElementById('authPass').autocomplete = isReg ? 'new-password' : 'current-password';
+  document.getElementById('authSubmitBtn').textContent = isReg ? 'Criar conta e entrar' : 'Entrar';
+  document.getElementById('authError').textContent = '';
+  updateAuthRules();
+}
+function updateAuthRules() {
+  const accounts = loadAccounts();
+  const nameRaw = document.getElementById('authName').value || '';
+  const norm = normalizeName(nameRaw);
+  const pw = document.getElementById('authPass').value || '';
+  const pw2 = document.getElementById('authPassConfirm').value || '';
+  const pol = validatePasswordPolicy(pw);
+  const exists = !!norm && accounts.some(a => a.nameKey === norm);
+
+  document.getElementById('authAccountCount').textContent = `${accounts.length} conta(s) local(is)`;
+  const rCase = document.getElementById('ruleCase');
+  const rLen = document.getElementById('ruleLen');
+  const rUnique = document.getElementById('ruleUnique');
+  const rMatch = document.getElementById('ruleMatch');
+
+  rCase.classList.toggle('ok', pol.hasUpper && pol.hasLower);
+  rLen.classList.toggle('ok', pol.hasLen);
+  rUnique.classList.toggle('ok', !!norm && !exists);
+  rUnique.textContent = exists ? 'Nome já em uso por outra conta' : 'Nome ainda não cadastrado neste dispositivo';
+  rMatch.classList.toggle('ok', !!pw && pw === pw2);
+}
+function showAuthGate(preferredMode = 'login') {
+  document.body.classList.add('auth-locked');
+  setAuthMode(preferredMode);
+  const gate = document.getElementById('authGate');
+  gate.classList.add('open');
+  gate.style.display = 'flex';
+  updateAuthRules();
+}
+function hideAuthGate() {
+  document.body.classList.remove('auth-locked');
+  const gate = document.getElementById('authGate');
+  gate.classList.remove('open');
+  gate.style.display = 'none';
+}
+function openAuthGate(preferredMode) {
+  showAuthGate(preferredMode || 'login');
+}
+async function lockAccount() {
+  await mindynaCloud.logout();
+  showAuthGate('login');
+  toast('Sessão encerrada');
+}
+
+
+const SUPABASE_URL = 'https://kzizggplpluucugyojrr.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_GXtBzSEh-8G7JrVU3GwNRw_3CVlXefu';
+const PENDING_SYNC_KEY = 'mind_sync_pending_v01';
+
+const mindynaCloud = (() => {
+  const hasSdk = typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function';
+  const sb = hasSdk ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+  const syntheticEmail = (nameKey) => `${encodeURIComponent(nameKey)}.u@mindyna.local`;
+
+  function setBadge(text, cls = 'muted') {
+    const el = document.getElementById('cloudSyncBadge');
+    if (!el) return;
+    el.textContent = text;
+    el.className = `pill ${cls}`;
+  }
+
+  async function isNameAvailable(name) {
+    const norm = normalizeName(name);
+    if (!norm) return false;
+    if (!sb) {
+      return !loadAccounts().some(a => a.nameKey === norm);
+    }
+    const { data, error } = await sb.rpc('is_username_available', { p_name: norm });
+    if (error) throw error;
+    return Boolean(data);
+  }
+
+  async function register(nameDisplay, password) {
+    const nameKey = normalizeName(nameDisplay);
+    if (!sb) throw new Error('SDK do Supabase não carregou.');
+
+    const available = await isNameAvailable(nameDisplay);
+    if (!available) {
+      throw new Error('Já existe uma conta com esse nome. Escolha outro nome.');
+    }
+
+    const { data, error } = await sb.auth.signUp({
+      email: syntheticEmail(nameKey),
+      password,
+      options: { data: { display_name: nameDisplay, username_norm: nameKey } }
+    });
+    if (error) throw error;
+
+    const user = data.user || (await sb.auth.getUser()).data.user;
+    if (!user) {
+      throw new Error('Cadastro iniciado, mas sem sessão ativa. Desative "Confirm email" no Supabase Auth.');
+    }
+
+    const { error: pErr } = await sb.from('profiles').insert({
+      id: user.id,
+      display_name: nameDisplay,
+      username_norm: nameKey
+    });
+    if (pErr) throw pErr;
+
+    const nowIso = new Date().toISOString();
+    const { error: sErr } = await sb.from('mindyna_states').upsert({
+      user_id: user.id,
+      mind_local: state,
+      mind_finance: fin,
+      updated_at: nowIso
+    });
+    if (sErr) throw sErr;
+
+    sessionStorage.setItem(SESSION_KEY, nameKey);
+    setBadge('Nuvem: ok', 'green');
+    return { user, displayName: nameDisplay, nameKey };
+  }
+
+  async function login(nameDisplay, password) {
+    const nameKey = normalizeName(nameDisplay);
+    if (!sb) throw new Error('SDK do Supabase não carregou.');
+
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: syntheticEmail(nameKey),
+      password
+    });
+    if (error) throw error;
+
+    const user = data.user;
+    const { data: prof } = await sb
+      .from('profiles')
+      .select('display_name, username_norm')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const displayName = (prof && prof.display_name) || nameDisplay;
+    sessionStorage.setItem(SESSION_KEY, nameKey);
+    await pullState();
+    setBadge('Nuvem: ok', 'green');
+    return { user, displayName, nameKey };
+  }
+
+  async function logout() {
+    if (sb) {
+      try { await sb.auth.signOut(); } catch {}
+    }
+    sessionStorage.removeItem(SESSION_KEY);
+    setBadge('Nuvem: saiu', 'muted');
+  }
+
+  async function pullState() {
+    if (!sb) return null;
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return null;
+
+    const { data, error } = await sb
+      .from('mindyna_states')
+      .select('mind_local, mind_finance, updated_at')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) return null;
+
+    const remoteUpdated = Date.parse(data.updated_at || 0) || 0;
+    let pending = null;
+    try { pending = JSON.parse(localStorage.getItem(PENDING_SYNC_KEY) || 'null'); } catch {}
+    const localUpdated = (pending && pending.updatedAt) || 0;
+
+    if (remoteUpdated >= localUpdated) {
+      if (data.mind_local && Object.keys(data.mind_local).length) {
+        state = { ...defaults(), ...data.mind_local };
+        state.settings = { ...defaults().settings, ...(data.mind_local.settings || {}) };
+        localStorage.setItem(KEY, JSON.stringify(state));
+      }
+      if (data.mind_finance && Object.keys(data.mind_finance).length) {
+        fin = { ...finDefaults(), ...data.mind_finance };
+        localStorage.setItem(FIN_KEY, JSON.stringify(fin));
+      }
+      localStorage.removeItem(PENDING_SYNC_KEY);
+      render();
+      renderFinance();
+    } else {
+      await pushState();
+    }
+    return data;
+  }
+
+  async function pushState() {
+    const nowIso = new Date().toISOString();
+    localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify({ updatedAt: Date.now() }));
+    if (!sb || !navigator.onLine) {
+      setBadge('Offline: fila', 'yellow');
+      return { queued: true };
+    }
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) {
+      setBadge('Nuvem: local', 'muted');
+      return { queued: true };
+    }
+    const { error } = await sb.from('mindyna_states').upsert({
+      user_id: user.id,
+      mind_local: state,
+      mind_finance: fin,
+      updated_at: nowIso
+    });
+    if (error) {
+      setBadge('Nuvem: pendente', 'yellow');
+      return { queued: true, error };
+    }
+    localStorage.removeItem(PENDING_SYNC_KEY);
+    setBadge('Nuvem: ok', 'green');
+    return { synced: true };
+  }
+
+  async function getSessionUser() {
+    if (!sb) return null;
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      return user || null;
+    } catch {
+      return null;
+    }
+  }
+
+  window.addEventListener('online', () => {
+    if (localStorage.getItem(PENDING_SYNC_KEY)) {
+      pushState().catch(() => {});
+    }
+  });
+
+  return { sb, isNameAvailable, register, login, logout, pullState, pushState, getSessionUser, setBadge };
+})();
+
+const KEY = 'mind_local_v03';
+const FIN_KEY = 'mind_finance_v01';
+
+const monthKey = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+};
+const dayKey = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+
+/* ================= MIND STATE (PRESERVADO) ================= */
+const defaults = () => ({
+  month: monthKey(),
+  monthsHistory: {},
+  days: {},
+  dailyGoals: { pages: 10, study: 30, water: 2000 },
+  monthly: { workouts: 0, pages: 0, study: 0, water: 0 },
+  goals: { workouts: 12, pages: 300, study: 1200, water: 60000 },
+  reflection: '',
+  settings: {
+    userName: '',
+    uiScale: 'standard',
+    compactSummary: false,
+    notifications: {
+      enabled: false,
+      waterReminder: true,
+      habitReminder: false,
+      reminderTime: '20:00'
+    }
+  }
+});
+
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch { state = defaults(); }
+if (!state.monthly) state = defaults();
+if (!state.dailyGoals) state.dailyGoals = { pages: 10, study: 30, water: 2000 };
+if (!state.dailyGoals.water) state.dailyGoals.water = 2000;
+if (!state.monthsHistory) state.monthsHistory = {};
+if (!state.settings) state.settings = defaults().settings;
+if (!state.settings.notifications) state.settings.notifications = defaults().settings.notifications;
+
+if (state.month !== monthKey()) {
+  state.monthsHistory[state.month] = {
+    monthly: { ...state.monthly },
+    goals: { ...state.goals },
+    reflection: state.reflection || ''
+  };
+  state.month = monthKey();
+  state.monthly = { workouts: 0, pages: 0, study: 0, water: 0 };
+  state.reflection = '';
+}
+
+const getDailyGoals = () => ({
+  pages: Math.max(1, Number(state.dailyGoals.pages) || 10),
+  study: Math.max(1, Number(state.dailyGoals.study) || 30),
+  water: Math.max(100, Number(state.dailyGoals.water) || 2000)
+});
+
+const todayData = () => {
+  const k = dayKey();
+  if (!state.days[k]) state.days[k] = { habits: [false, false, false], water: 0, pages: 0, study: 0 };
+  if (!Array.isArray(state.days[k].habits)) state.days[k].habits = [false, false, false];
+  return state.days[k];
+};
+
+const getActivityStatus = (val, goal) => {
+  if (val <= 0) return { label: 'não iniciado', cls: 'muted', dot: '', done: false };
+  if (val >= goal) return { label: 'concluído', cls: 'green', dot: '✓', done: true };
+  return { label: 'em andamento', cls: '', dot: '•', done: false };
+};
+
+const save = () => {
+  const d = todayData();
+  const dg = getDailyGoals();
+  d.habits[1] = (d.pages || 0) >= dg.pages;
+  d.habits[2] = (d.study || 0) >= dg.study;
+  localStorage.setItem(KEY, JSON.stringify(state));
+  render();
+  toast();
+  mindynaCloud.pushState().catch(() => {});
+};
+
+function toast(msg = 'Salvo') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 1400);
+}
+
+/* ================= MIND FINANCE STATE ================= */
+const finDefaults = () => ({
+  displayCurrency: 'BRL',
+  assets: [],
+  operations: [],
+  dividends: [],
+  snapshots: []
+});
+
+let fin;
+try { fin = JSON.parse(localStorage.getItem(FIN_KEY)) || finDefaults(); } catch { fin = finDefaults(); }
+if (!fin.assets) fin = finDefaults();
+
+const saveFin = (msg = 'Salvo') => {
+  localStorage.setItem(FIN_KEY, JSON.stringify(fin));
+  renderFinance();
+  toast(msg);
+  mindynaCloud.pushState().catch(() => {});
+};
+
+const fmtMoney = (v, cur) => {
+  const c = cur || fin.displayCurrency || 'BRL';
+  return new Intl.NumberFormat(c === 'BRL' ? 'pt-BR' : 'en-US', {
+    style: 'currency',
+    currency: c
+  }).format(Number(v) || 0);
+};
+const fmtNum = (v, d = 4) => Number(v || 0).toLocaleString('pt-BR', { maximumFractionDigits: d });
+const fmtDate = (iso) => {
+  if (!iso) return '-';
+  const [y, m, d] = iso.slice(0, 10).split('-');
+  return `${d}/${m}/${y}`;
+};
+
+const CAT_COLORS = {
+  'Renda fixa': '#8bd8b0',
+  'Fundos imobiliários': '#A78BFA',
+  'Ações': '#7aa2ff',
+  'ETFs': '#f0c987',
+  'Fundos de investimento': '#C4B5FD',
+  'Outros': '#9295a4'
+};
+
+/* ================= RENDER MIND ================= */
+function render() {
+  const d = todayData();
+  const dg = getDailyGoals();
+  const pages = d.pages || 0;
+  const study = d.study || 0;
+
+  const rStatus = getActivityStatus(pages, dg.pages);
+  const sStatus = getActivityStatus(study, dg.study);
+  d.habits[1] = rStatus.done;
+  d.habits[2] = sStatus.done;
+
+  document.getElementById('today').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  document.getElementById('habitDate').textContent = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+
+  const workoutDone = !!d.habits[0];
+  document.getElementById('habitList').innerHTML = `
+    <div class="habit">
+      <button class="check ${workoutDone ? 'done' : ''}" data-habit="0" aria-label="Marcar Treino ou movimento">${workoutDone ? '✓' : ''}</button>
+      <div class="grow">
+        <strong>Treino ou movimento</strong>
+        <small>Cuide do corpo (manual)</small>
+      </div>
+      <span class="pill ${workoutDone ? 'green' : 'muted'}">${workoutDone ? 'concluído' : 'não iniciado'}</span>
+    </div>
+    <div class="habit">
+      <div class="grow">
+        <strong>Leitura</strong>
+        <small>${pages} / ${dg.pages} páginas hoje — sincronizado com o módulo Leitura</small>
+        <div class="progress"><span style="width:${Math.min(100, Math.round(pages / dg.pages * 100))}%"></span></div>
+      </div>
+      <span class="pill ${rStatus.cls}">${rStatus.label}</span>
+    </div>
+    <div class="habit">
+      <div class="grow">
+        <strong>Estudos</strong>
+        <small>${study} / ${dg.study} minutos hoje — sincronizado com o módulo Estudos</small>
+        <div class="progress"><span style="width:${Math.min(100, Math.round(study / dg.study * 100))}%"></span></div>
+      </div>
+      <span class="pill ${sStatus.cls}">${sStatus.label}</span>
+    </div>
+  `;
+
+  const doneCount = [workoutDone, rStatus.done, sStatus.done].filter(Boolean).length;
+  document.getElementById('habitStat').textContent = `${doneCount}/3`;
+  document.getElementById('waterStat').textContent = `${d.water} ml`;
+  document.getElementById('waterGoalSub').textContent = `meta diária: ${dg.water.toLocaleString('pt-BR')} ml`;
+  document.getElementById('waterBig').innerHTML = `${d.water.toLocaleString('pt-BR')} <span class="muted" style="font-size:13px">/ ${dg.water.toLocaleString('pt-BR')} ml</span>`;
+  document.getElementById('waterBar').style.width = `${Math.min(100, Math.round((d.water / dg.water) * 100))}%`;
+  const dwg = document.getElementById('dailyWaterGoal');
+  if (dwg) dwg.value = dg.water;
+
+  document.getElementById('pagesStat').textContent = `${pages}/${dg.pages}`;
+  document.getElementById('pagesStatusSub').textContent = rStatus.label;
+  document.getElementById('pageCount').textContent = pages;
+  document.getElementById('readingGoalText').textContent = dg.pages;
+  document.getElementById('dailyReadingGoal').value = dg.pages;
+  document.getElementById('readingBar').style.width = `${Math.min(100, Math.round(pages / dg.pages * 100))}%`;
+  const rBadge = document.getElementById('readingBadge');
+  rBadge.textContent = rStatus.label;
+  rBadge.className = `pill ${rStatus.cls}`;
+
+  document.getElementById('studyStat').textContent = `${study}/${dg.study} min`;
+  document.getElementById('studyStatusSub').textContent = sStatus.label;
+  document.getElementById('studyCount').textContent = study;
+  document.getElementById('studyGoalText').textContent = dg.study;
+  document.getElementById('dailyStudyGoal').value = dg.study;
+  document.getElementById('studyBar').style.width = `${Math.min(100, Math.round(study / dg.study * 100))}%`;
+  const sBadge = document.getElementById('studyBadge');
+  sBadge.textContent = sStatus.label;
+  sBadge.className = `pill ${sStatus.cls}`;
+const monthStr = new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  document.getElementById('goalsMonthLabel').textContent = monthStr;
+  document.getElementById('monthLabel').textContent = monthStr;
+  document.getElementById('retWorkouts').textContent = state.monthly.workouts;
+  document.getElementById('retPages').textContent = state.monthly.pages;
+  document.getElementById('retStudy').textContent = state.monthly.study;
+  document.getElementById('retWater').textContent = (state.monthly.water / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' L';
+
+  const goalDefs = [['workouts', 'Treinos', '◇', 'vezes'], ['pages', 'Leitura', '▤', 'páginas'], ['study', 'Estudos', '⌁', 'minutos'], ['water', 'Hidratação', '◉', 'ml']];
+  document.getElementById('goalList').innerHTML = goalDefs.map(([k, n, ic, u]) => {
+    const v = state.monthly[k], g = state.goals[k], pct = Math.min(100, Math.round(v / Math.max(1, g) * 100));
+    return `<div class="card goal"><div class="goal-icon">${ic}</div><div class="goal-info"><strong>${n}</strong><div class="goal-line"><span>${v.toLocaleString('pt-BR')} / <input class="goal-edit" type="number" min="1" value="${g}" data-goal="${k}" aria-label="Meta de ${n}"> ${u}</span><b>${pct}%</b></div><div class="progress"><span style="width:${pct}%"></span></div></div></div>`;
+  }).join('');
+  document.getElementById('reflection').value = state.reflection || '';
+  const heroTitle = document.querySelector('#home .hero h2');
+  const cleanName = (state.settings && state.settings.userName || '').trim();
+  if (heroTitle) {
+    heroTitle.remove();
+  }
+  const heroBox = document.querySelector('#home .hero');
+  if (heroBox) {
+    let greet = heroBox.querySelector('.hero-greet');
+    if (cleanName) {
+      if (!greet) {
+        greet = document.createElement('h2');
+        greet.className = 'hero-greet';
+        heroBox.insertBefore(greet, heroBox.querySelector('p'));
+      }
+      greet.textContent = `Olá, ${cleanName}.`;
+    } else if (greet) {
+      greet.remove();
+    }
+  }
+  const summarySec = document.getElementById('summarySec');
+  const summaryCard = summarySec ? summarySec.nextElementSibling : null;
+  const hideSummary = !!(state.settings && state.settings.compactSummary);
+  if (summarySec) summarySec.style.display = hideSummary ? 'none' : '';
+  if (summaryCard && summaryCard.classList.contains('card')) summaryCard.style.display = hideSummary ? 'none' : '';
+  syncSettingsForm();
+}
+
+function syncSettingsForm() {
+  const s = state.settings || defaults().settings;
+  const n = s.notifications || defaults().settings.notifications;
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+  setVal('cfgUserName', s.userName || '');
+  setVal('cfgDefaultCurrency', fin.displayCurrency || 'BRL');
+  setChk('cfgNotifEnabled', n.enabled);
+  setChk('cfgNotifWater', n.waterReminder);
+  setChk('cfgNotifHabit', n.habitReminder);
+  const tVal = n.reminderTime || '20:00';
+  setVal('cfgNotifTime', tVal);
+  const tDisp = document.getElementById('cfgNotifTimeDisplay');
+  if (tDisp) tDisp.textContent = tVal;
+  const permEl = document.getElementById('cfgNotifPermLabel');
+  if (permEl) {
+    if (!('Notification' in window)) permEl.textContent = 'não suportado';
+    else if (Notification.permission === 'granted') permEl.textContent = 'permitido';
+    else if (Notification.permission === 'denied') permEl.textContent = 'bloqueado no navegador';
+    else permEl.textContent = 'aguardando permissão';
+  }
+  setVal('cfgUiScale', s.uiScale || 'standard');
+  applyUiScale(s.uiScale || 'standard');
+}
+
+function applyUiScale(scale) {
+  const map = { compact: 0.92, standard: 1, comfortable: 1.08 };
+  const val = map[scale] || 1;
+  document.documentElement.style.setProperty('--ui-scale', String(val));
+  document.body.style.zoom = String(val);
+}
+
+function sendMindynaAlert(title, body) {
+  toast(`${title}: ${body}`);
+  if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+  try {
+    new Notification(title, { body, tag: 'mindyna-reminder' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function testNotification() {
+  if (!('Notification' in window)) {
+    sendMindynaAlert('Mindyna', 'Aviso exibido na tela (navegador sem Notification API).');
+    syncSettingsForm();
+    return;
+  }
+  let perm = Notification.permission;
+  if (perm === 'default') {
+    try { perm = await Notification.requestPermission(); } catch { perm = Notification.permission; }
+  }
+  syncSettingsForm();
+  if (perm === 'granted') {
+    const ok = sendMindynaAlert('Mindyna', 'Lembretes ativados! Pequenos passos, mudanças reais.');
+    if (!ok) toast('Aviso exibido na tela');
+  } else {
+    toast('Permissão bloqueada/pendente — aviso exibido na tela');
+  }
+}
+
+function checkScheduledNotifications() {
+  const s = state.settings || defaults().settings;
+  const n = s.notifications || defaults().settings.notifications;
+  if (!n.enabled) return;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const curHM = `${hh}:${mm}`;
+  const today = dayKey();
+  state.settings._lastNotif = state.settings._lastNotif || {};
+
+  if (n.habitReminder && n.reminderTime && curHM === n.reminderTime) {
+    const key = `habit_${today}_${n.reminderTime}`;
+    if (!state.settings._lastNotif[key]) {
+      state.settings._lastNotif[key] = true;
+      localStorage.setItem(KEY, JSON.stringify(state));
+      const d = todayData();
+      const done = (d.habits || []).filter(Boolean).length;
+      sendMindynaAlert('Revisão de hábitos', `Você concluiu ${done}/3 hábitos hoje.`);
+    }
+  }
+
+  if (n.waterReminder && now.getMinutes() === 0 && now.getHours() >= 8 && now.getHours() <= 22) {
+    const key = `water_${today}_${hh}`;
+    if (!state.settings._lastNotif[key]) {
+      state.settings._lastNotif[key] = true;
+      localStorage.setItem(KEY, JSON.stringify(state));
+      const d = todayData();
+      const dg = getDailyGoals();
+      if ((d.water || 0) < dg.water) {
+        sendMindynaAlert('Hidratação', `${d.water} / ${dg.water} ml hoje. Que tal um copo de água?`);
+      }
+    }
+  }
+}
+
+setInterval(checkScheduledNotifications, 30000);
+
+/* ================= RENDER MINDYNA FINANCE ================= */
+function calcFinanceMetrics(cur) {
+  const activeAssets = fin.assets.filter(a => a.currency === cur && !a.closed && a.qty > 0);
+  const allCurAssets = fin.assets.filter(a => a.currency === cur);
+  const invested = activeAssets.reduce((s, a) => s + (a.qty * a.avgPrice), 0);
+  const marketValue = activeAssets.reduce((s, a) => s + (a.qty * a.currentPrice), 0);
+  const unrealized = marketValue - invested;
+  const realized = fin.operations
+    .filter(o => o.currency === cur && o.type === 'sell')
+    .reduce((s, o) => s + (Number(o.realizedPL) || 0), 0);
+  const dividends = fin.dividends
+    .filter(d => d.currency === cur)
+    .reduce((s, d) => s + (Number(d.amount) || 0), 0);
+  const patrimony = marketValue + dividends;
+  const totalReturnPct = invested > 0 ? ((unrealized + realized + dividends) / invested) * 100 : 0;
+
+  const byCat = {};
+  activeAssets.forEach(a => {
+    const val = a.qty * a.currentPrice;
+    byCat[a.category] = (byCat[a.category] || 0) + val;
+  });
+
+  return { activeAssets, allCurAssets, invested, marketValue, unrealized, realized, dividends, patrimony, totalReturnPct, byCat };
+}
+
+function recordSnapshot(manual = false) {
+  const date = dayKey();
+  ['BRL', 'USD'].forEach(cur => {
+    const m = calcFinanceMetrics(cur);
+    const existing = fin.snapshots.findIndex(s => s.date === date && s.currency === cur);
+    const snap = { date, currency: cur, patrimony: m.patrimony, invested: m.invested, marketValue: m.marketValue };
+    if (existing >= 0) fin.snapshots[existing] = snap;
+    else fin.snapshots.push(snap);
+  });
+  fin.snapshots.sort((a, b) => a.date.localeCompare(b.date));
+  if (manual) saveFin('Snapshot registrado');
+}
+
+function renderDistChart(byCat, total, cur) {
+  const entries = Object.entries(byCat).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  if (!entries.length || total <= 0) {
+    return `<div class="empty-state" style="padding:24px 10px"><div class="ico">◔</div><h3>Sem posições em ${cur}</h3><p>Adicione um ativo para ver a distribuição por categoria.</p></div>`;
+  }
+  const r = 64, circ = 2 * Math.PI * r;
+  let offset = 0;
+  const slices = entries.map(([cat, val]) => {
+    const pct = val / total;
+    const dash = pct * circ;
+    const color = CAT_COLORS[cat] || '#A78BFA';
+    const seg = `<circle r="${r}" cx="85" cy="85" fill="transparent" stroke="${color}" stroke-width="20" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" />`;
+    offset += dash;
+    return seg;
+  }).join('');
+
+  const legend = entries.map(([cat, val]) => {
+    const pct = ((val / total) * 100).toFixed(1);
+    const color = CAT_COLORS[cat] || '#A78BFA';
+    return `<div class="legend-item"><span class="legend-left"><span class="dot" style="background:${color}"></span>${cat}</span><span><b>${pct}%</b> <span class="muted">(${fmtMoney(val, cur)})</span></span></div>`;
+  }).join('');
+
+  return `<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;padding-top:8px">
+    <svg width="170" height="170" viewBox="0 0 170 170" style="transform:rotate(-90deg)">
+      <circle r="${r}" cx="85" cy="85" fill="transparent" stroke="#232632" stroke-width="20" />
+      ${slices}
+    </svg>
+    <div class="legend-list" style="flex:1;min-width:170px">${legend}</div>
+  </div>`;
+}
+
+function renderEvoChart(cur, height = 190) {
+  const snaps = fin.snapshots.filter(s => s.currency === cur).sort((a, b) => a.date.localeCompare(b.date));
+  if (snaps.length === 0) {
+    return `<div class="empty-state" style="padding:24px 10px"><div class="ico">↗</div><h3>Sem histórico em ${cur}</h3><p>Cadastre ativos ou registre um snapshot para acompanhar a evolução.</p></div>`;
+  }
+  const w = 520, pad = 28;
+  const maxV = Math.max(...snaps.map(s => s.patrimony), 1);
+  const pts = snaps.map((s, i) => {
+    const x = snaps.length === 1 ? w / 2 : pad + (i / (snaps.length - 1)) * (w - pad * 2);
+    const y = (height - pad) - (s.patrimony / maxV) * (height - pad * 2);
+    return { x, y, s };
+  });
+  const line = pts.map(p => `${p.x},${p.y}`).join(' ');
+  const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#A78BFA"><title>${fmtDate(p.s.date)}: ${fmtMoney(p.s.patrimony, cur)}</title></circle>`).join('');
+  return `<svg viewBox="0 0 ${w} ${height}" style="width:100%;height:${height}px">
+    <line x1="${pad}" y1="${height - pad}" x2="${w - pad}" y2="${height - pad}" stroke="#292c37" stroke-width="1"/>
+    ${pts.length > 1 ? `<polyline fill="none" stroke="#A78BFA" stroke-width="2.5" points="${line}"/>` : ''}
+    ${dots}
+    <text x="${pad}" y="${16}" fill="#9295a4" font-size="11">Máx: ${fmtMoney(maxV, cur)}</text>
+    <text x="${pad}" y="${height - 8}" fill="#9295a4" font-size="10">${fmtDate(snaps[0].date)}</text>
+    <text x="${w - pad}" y="${height - 8}" fill="#9295a4" font-size="10" text-anchor="end">${fmtDate(snaps[snaps.length - 1].date)}</text>
+  </svg>`;
+}
+
+function renderFinance() {
+  const cur = fin.displayCurrency || 'BRL';
+  document.querySelectorAll('#currencySwitch button').forEach(b => b.classList.toggle('active', b.dataset.cur === cur));
+
+  const m = calcFinanceMetrics(cur);
+  document.getElementById('finTotalPatrimony').textContent = fmtMoney(m.patrimony, cur);
+  document.getElementById('finTotalInvested').textContent = fmtMoney(m.invested, cur);
+  document.getElementById('finMarketValue').textContent = fmtMoney(m.marketValue, cur);
+  document.getElementById('finAssetCount').textContent = `${m.activeAssets.length} ativo(s) em aberto`;
+
+  const retEl = document.getElementById('finReturnPct');
+  retEl.textContent = `${m.totalReturnPct >= 0 ? '+' : ''}${m.totalReturnPct.toFixed(2)}%`;
+  retEl.className = `stat-num ${m.totalReturnPct > 0 ? 'green' : (m.totalReturnPct < 0 ? 'red' : '')}`;
+
+  const uEl = document.getElementById('finUnrealized');
+  uEl.textContent = fmtMoney(m.unrealized, cur);
+  uEl.className = `metric ${m.unrealized > 0 ? 'green' : (m.unrealized < 0 ? 'red' : '')}`;
+
+  const rEl = document.getElementById('finRealized');
+  rEl.textContent = fmtMoney(m.realized, cur);
+  rEl.className = `metric ${m.realized > 0 ? 'green' : (m.realized < 0 ? 'red' : '')}`;
+
+  document.getElementById('finDividendsTotal').textContent = fmtMoney(m.dividends, cur);
+  document.getElementById('finDivCurLabel').textContent = cur;
+  document.getElementById('finEvoLabel').textContent = cur;
+  document.getElementById('finDistLabel').textContent = cur;
+  document.getElementById('evoCurLabel').textContent = cur;
+
+  document.getElementById('finDistChart').innerHTML = renderDistChart(m.byCat, m.marketValue, cur);
+  document.getElementById('finEvoChartMini').innerHTML = renderEvoChart(cur, 190);
+  document.getElementById('finEvoChartFull').innerHTML = renderEvoChart(cur, 250);
+
+  const moves = [
+    ...fin.operations.map(o => ({ date: o.date, kind: o.type === 'buy' ? 'Compra' : 'Venda', asset: o.name || o.ticker, amount: o.qty * o.price, cur: o.currency })),
+    ...fin.dividends.map(d => ({ date: d.date, kind: d.type, asset: d.name || d.ticker, amount: d.amount, cur: d.currency }))
+  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+
+  document.getElementById('finRecentMoves').innerHTML = moves.length ? `
+    <div class="table-wrap"><table>
+      <thead><tr><th>Data</th><th>Tipo</th><th>Ativo</th><th>Valor</th></tr></thead>
+      <tbody>${moves.map(mv => `<tr><td>${fmtDate(mv.date)}</td><td><span class="pill ${mv.kind === 'Venda' ? 'yellow' : (mv.kind === 'Compra' ? '' : 'green')}">${mv.kind}</span></td><td><b>${mv.asset}</b></td><td>${fmtMoney(mv.amount, mv.cur)}</td></tr>`).join('')}</tbody>
+    </table></div>` : `<div class="empty-state"><div class="ico">◫</div><h3>Nenhuma movimentação registrada</h3><p>Suas compras, vendas e proventos aparecerão aqui.</p></div>`;
+
+  document.getElementById('walletTableWrap').innerHTML = fin.assets.length ? `
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ativo</th><th>Categoria</th><th>Moeda</th><th>Qtd</th><th>PM</th><th>Cotação</th><th>Mercado</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody>${fin.assets.map(a => {
+        const mv = a.qty * a.currentPrice;
+        return `<tr>
+          <td><b>${a.name}</b></td>
+          <td>${a.category}</td>
+          <td>${a.currency}</td>
+          <td>${fmtNum(a.qty)}</td>
+          <td>${fmtMoney(a.avgPrice, a.currency)}</td>
+          <td>${fmtMoney(a.currentPrice, a.currency)}</td>
+          <td>${fmtMoney(mv, a.currency)}</td>
+          <td><span class="pill ${a.closed ? 'muted' : 'green'}">${a.closed ? 'Encerrada' : 'Ativa'}</span></td>
+          <td class="td-actions">
+            <button class="btn sm" data-action="detail" data-id="${a.id}">Detalhes</button>
+            <button class="btn sm" data-action="price" data-id="${a.id}">Cotação</button>
+            <button class="btn sm" data-action="edit" data-id="${a.id}">Editar</button>
+            ${!a.closed ? `<button class="btn sm danger" data-action="close-pos" data-id="${a.id}">Encerrar</button>` : ''}
+            <button class="btn sm danger" data-action="delete-asset" data-id="${a.id}">Excluir</button>
+          </td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>` : `<div class="empty-state"><div class="ico">◈</div><h3>Sua carteira está vazia</h3><p>Adicione seus investimentos manualmente em BRL ou USD para começar a acompanhar seu patrimônio.</p><button class="btn primary" data-action="open-asset">+ Adicionar primeiro ativo</button></div>`;
+
+  const opsSorted = [...fin.operations].sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('opsTableWrap').innerHTML = opsSorted.length ? `
+    <div class="table-wrap"><table>
+      <thead><tr><th>Data</th><th>Tipo</th><th>Ativo</th><th>Qtd</th><th>Preço unit.</th><th>Total</th><th>L/P Realizado</th><th>Ações</th></tr></thead>
+      <tbody>${opsSorted.map(o => `<tr>
+        <td>${fmtDate(o.date)}</td>
+        <td><span class="pill ${o.type === 'buy' ? '' : 'yellow'}">${o.type === 'buy' ? 'Compra' : 'Venda'}</span></td>
+        <td><b>${o.name || o.ticker}</b></td>
+        <td>${fmtNum(o.qty)}</td>
+        <td>${fmtMoney(o.price, o.currency)}</td>
+        <td>${fmtMoney(o.qty * o.price, o.currency)}</td>
+        <td class="${o.type === 'sell' ? (o.realizedPL >= 0 ? 'green' : 'red') : 'muted'}">${o.type === 'sell' ? fmtMoney(o.realizedPL, o.currency) : '-'}</td>
+        <td class="td-actions"><button class="btn sm danger" data-action="delete-op" data-id="${o.id}">Excluir</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>` : `<div class="empty-state"><div class="ico">⇄</div><h3>Nenhuma operação registrada</h3><p>Registre compras e vendas para atualizar automaticamente seu preço médio e lucro realizado.</p></div>`;
+
+  const divSorted = [...fin.dividends].sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('divTableWrap').innerHTML = divSorted.length ? `
+    <div class="table-wrap"><table>
+      <thead><tr><th>Data</th><th>Ativo</th><th>Tipo</th><th>Moeda</th><th>Valor</th><th>Ações</th></tr></thead>
+      <tbody>${divSorted.map(d => `<tr>
+        <td>${fmtDate(d.date)}</td>
+        <td><b>${d.name || d.ticker}</b></td>
+        <td>${d.type}</td>
+        <td>${d.currency}</td>
+        <td class="green"><b>${fmtMoney(d.amount, d.currency)}</b></td>
+        <td class="td-actions"><button class="btn sm danger" data-action="delete-div" data-id="${d.id}">Excluir</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>` : `<div class="empty-state"><div class="ico">＄</div><h3>Nenhum provento registrado</h3><p>Registre dividendos, JCP e rendimentos recebidos.</p></div>`;
+
+  const snapsCur = fin.snapshots.filter(s => s.currency === cur).sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('evoTableWrap').innerHTML = snapsCur.length ? `
+    <div class="table-wrap"><table>
+      <thead><tr><th>Data</th><th>Total investido</th><th>Valor de mercado</th><th>Patrimônio total</th></tr></thead>
+      <tbody>${snapsCur.map(s => `<tr><td>${fmtDate(s.date)}</td><td>${fmtMoney(s.invested, cur)}</td><td>${fmtMoney(s.marketValue, cur)}</td><td><b>${fmtMoney(s.patrimony, cur)}</b></td></tr>`).join('')}</tbody>
+    </table></div>` : `<div class="empty-state"><div class="ico">◷</div><h3>Sem snapshots em ${cur}</h3><p>Clique em "Registrar snapshot de hoje" para salvar a fotografia atual da carteira.</p></div>`;
+}
+
+/* ================= MODALS & ACTIONS ================= */
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+
+function exportBackup() {
+  const payload = {
+    app: 'mindyna', version: 'beta',
+    exportedAt: new Date().toISOString(),
+    keys: {
+      [KEY]: state,
+      [FIN_KEY]: fin
+    }
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `mindyna-backup-${dayKey()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  toast('Backup exportado');
+}
+
+function handleImportFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || '{}'));
+      const keysObj = parsed.keys || parsed;
+      const nextState = keysObj[KEY];
+      const nextFin = keysObj[FIN_KEY];
+      if (!nextState && !nextFin) {
+        toast('Arquivo de backup inválido');
+        return;
+      }
+      if (!confirm('Restaurar este backup? Isso substituirá os dados atuais no navegador.')) return;
+      if (nextState) {
+        state = { ...defaults(), ...nextState };
+        localStorage.setItem(KEY, JSON.stringify(state));
+      }
+      if (nextFin) {
+        fin = { ...finDefaults(), ...nextFin };
+        localStorage.setItem(FIN_KEY, JSON.stringify(fin));
+      }
+      render();
+      renderFinance();
+      toast('Backup restaurado');
+    } catch {
+      toast('Não foi possível ler o JSON');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function cleanClosedAssets() {
+  const targets = fin.assets.filter(a => a.closed && Number(a.qty || 0) === 0);
+  if (!targets.length) {
+    toast('Nenhum ativo encerrado zerado');
+    return;
+  }
+  if (!confirm(`Remover ${targets.length} ativo(s) encerrado(s) com quantidade 0?`)) return;
+  const ids = new Set(targets.map(a => a.id));
+  fin.assets = fin.assets.filter(a => !ids.has(a.id));
+  fin.operations = fin.operations.filter(o => !ids.has(o.assetId));
+  fin.dividends = fin.dividends.filter(d => !ids.has(d.assetId));
+  recordSnapshot(false);
+  saveFin('Encerrados removidos');
+}
+
+function openAssetModal(id = null) {
+  const form = document.getElementById('assetForm');
+  form.reset();
+  document.getElementById('assetId').value = id || '';
+  document.getElementById('aDate').value = dayKey();
+  document.getElementById('assetModalTitle').textContent = id ? 'Editar ativo' : 'Adicionar ativo';
+  if (id) {
+    const a = fin.assets.find(x => x.id === id);
+    if (!a) return;
+    document.getElementById('aName').value = a.name;
+    document.getElementById('aCategory').value = a.category;
+    document.getElementById('aCurrency').value = a.currency;
+    document.getElementById('aBroker').value = a.broker || '';
+    document.getElementById('aDate').value = a.createdAt || dayKey();
+    document.getElementById('aQty').value = a.qty;
+    document.getElementById('aAvgPrice').value = a.avgPrice;
+    document.getElementById('aCurrentPrice').value = a.currentPrice;
+  }
+  document.getElementById('assetModal').classList.add('open');
+}
+
+function openPriceModal(id) {
+  const a = fin.assets.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('pAssetId').value = a.id;
+  document.getElementById('priceModalTitle').textContent = `Atualizar cotação — ${a.name}`;
+  document.getElementById('pValue').value = a.currentPrice;
+  document.getElementById('pDate').value = dayKey();
+  document.getElementById('priceModal').classList.add('open');
+}
+
+function openDetailModal(id) {
+  const a = fin.assets.find(x => x.id === id);
+  if (!a) return;
+  const cost = a.qty * a.avgPrice;
+  const mkt = a.qty * a.currentPrice;
+  const pl = mkt - cost;
+  const hist = (a.priceHistory || []).slice().reverse();
+  document.getElementById('detailModalTitle').textContent = a.name;
+  document.getElementById('detailModalBody').innerHTML = `
+    <div class="summary-list">
+      <div class="summary-row"><span class="muted">Categoria</span><span>${a.category}</span></div>
+      <div class="summary-row"><span class="muted">Instituição</span><span>${a.broker || '—'}</span></div>
+      <div class="summary-row"><span class="muted">Data de cadastro</span><span>${fmtDate(a.createdAt)}</span></div>
+      <div class="summary-row"><span class="muted">Custo de aquisição</span><span>${fmtMoney(cost, a.currency)}</span></div>
+      <div class="summary-row"><span class="muted">Valor de mercado</span><span>${fmtMoney(mkt, a.currency)}</span></div>
+      <div class="summary-row"><span class="muted">Resultado não realizado</span><span class="${pl >= 0 ? 'green' : 'red'}"><b>${fmtMoney(pl, a.currency)}</b></span></div>
+    </div>
+    <div class="section-head" style="margin:18px 0 8px"><h2 style="font-size:14px">Histórico de preços</h2></div>
+    ${hist.length ? `<div class="table-wrap"><table><thead><tr><th>Data</th><th>Preço</th></tr></thead><tbody>${hist.map(h => `<tr><td>${fmtDate(h.date)}</td><td>${fmtMoney(h.price, a.currency)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="empty-note">Sem histórico registrado.</p>`}
+  `;
+  document.getElementById('detailModal').classList.add('open');
+}
+
+function deleteOp(id) {
+  const o = fin.operations.find(x => x.id === id);
+  if (!o) return;
+  if (!confirm(`Excluir esta operação de ${o.name || o.ticker}?`)) return;
+  fin.operations = fin.operations.filter(x => x.id !== id);
+  recordSnapshot(false);
+  saveFin('Operação excluída');
+}
+
+function deleteDiv(id) {
+  const d = fin.dividends.find(x => x.id === id);
+  if (!d) return;
+  if (!confirm(`Excluir este provento de ${d.name || d.ticker}?`)) return;
+  fin.dividends = fin.dividends.filter(x => x.id !== id);
+  recordSnapshot(false);
+  saveFin('Provento excluído');
+}
+
+function deleteAsset(id) {
+  const a = fin.assets.find(x => x.id === id);
+  if (!a) return;
+  if (!confirm(`Excluir permanentemente o ativo ${a.name} da carteira? Isso também remove operações e proventos vinculados a ele.`)) return;
+  fin.assets = fin.assets.filter(x => x.id !== id);
+  fin.operations = fin.operations.filter(o => o.assetId !== id);
+  fin.dividends = fin.dividends.filter(d => d.assetId !== id);
+  recordSnapshot(false);
+  saveFin('Ativo excluído');
+}
+
+function closePosition(id) {
+  const a = fin.assets.find(x => x.id === id);
+  if (!a) return;
+  if (!confirm(`Encerrar posição de ${a.name}? A quantidade atual será zerada no painel de posições abertas, preservando o histórico.`)) return;
+  a.closed = true;
+  a.qty = 0;
+  recordSnapshot(false);
+  saveFin('Posição encerrada');
+}
+
+function openOpModal() {
+  if (!fin.assets.length) { toast('Adicione um ativo na Carteira primeiro'); return; }
+  document.getElementById('oAssetId').innerHTML = fin.assets.map(a => `<option value="${a.id}">${a.name} (${a.currency})</option>`).join('');
+  document.getElementById('oDate').value = dayKey();
+  document.getElementById('opModal').classList.add('open');
+}
+
+function openDivModal() {
+  if (!fin.assets.length) { toast('Adicione um ativo na Carteira primeiro'); return; }
+  document.getElementById('dAssetId').innerHTML = fin.assets.map(a => `<option value="${a.id}">${a.name} (${a.currency})</option>`).join('');
+  document.getElementById('dDate').value = dayKey();
+  document.getElementById('divModal').classList.add('open');
+}
+
+/* ================= FORM SUBMISSIONS ================= */
+document.getElementById('assetForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = document.getElementById('assetId').value;
+  const nameVal = document.getElementById('aName').value.trim();
+  const currentPriceVal = Math.max(0, Number(document.getElementById('aCurrentPrice').value) || 0);
+  const avgPriceRaw = document.getElementById('aAvgPrice').value.trim();
+  const avgPriceVal = avgPriceRaw === '' ? currentPriceVal : Math.max(0, Number(avgPriceRaw) || 0);
+  const existingAsset = id ? fin.assets.find(x => x.id === id) : null;
+  const payload = {
+    name: nameVal,
+    ticker: (existingAsset && existingAsset.ticker) ? existingAsset.ticker : nameVal.toUpperCase(),
+    category: document.getElementById('aCategory').value,
+    currency: document.getElementById('aCurrency').value,
+    broker: document.getElementById('aBroker').value.trim(),
+    createdAt: document.getElementById('aDate').value || dayKey(),
+    qty: Math.max(0, Number(document.getElementById('aQty').value) || 0),
+    avgPrice: avgPriceVal,
+    currentPrice: currentPriceVal
+  };
+  if (id) {
+    const a = fin.assets.find(x => x.id === id);
+    if (a) {
+      if (a.currentPrice !== payload.currentPrice) {
+        a.priceHistory = a.priceHistory || [];
+        a.priceHistory.push({ date: dayKey(), price: payload.currentPrice });
+      }
+      Object.assign(a, payload);
+      if (a.qty > 0) a.closed = false;
+    }
+  } else {
+    fin.assets.push({
+      id: uid(),
+      ...payload,
+      closed: payload.qty <= 0,
+      priceHistory: [{ date: payload.createdAt, price: payload.currentPrice }]
+    });
+  }
+  closeModal('assetModal');
+  recordSnapshot(false);
+  saveFin('Ativo salvo');
+});
+
+document.getElementById('priceForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = fin.assets.find(x => x.id === document.getElementById('pAssetId').value);
+  if (!a) return;
+  const price = Math.max(0, Number(document.getElementById('pValue').value) || 0);
+  const date = document.getElementById('pDate').value || dayKey();
+  a.currentPrice = price;
+  a.priceHistory = a.priceHistory || [];
+  a.priceHistory.push({ date, price });
+  closeModal('priceModal');
+  recordSnapshot(false);
+  saveFin('Cotação atualizada');
+});
+
+document.getElementById('opForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = fin.assets.find(x => x.id === document.getElementById('oAssetId').value);
+  if (!a) return;
+  const type = document.getElementById('oType').value;
+  const qty = Math.max(0.000001, Number(document.getElementById('oQty').value) || 0);
+  const price = Math.max(0, Number(document.getElementById('oPrice').value) || 0);
+  const date = document.getElementById('oDate').value || dayKey();
+  let realizedPL = 0;
+
+  if (type === 'buy') {
+    const newQty = a.qty + qty;
+    a.avgPrice = newQty > 0 ? ((a.qty * a.avgPrice) + (qty * price)) / newQty : price;
+    a.qty = newQty;
+    a.closed = false;
+  } else {
+    if (qty > a.qty) { toast('Quantidade maior que a posição atual'); return; }
+    realizedPL = (price - a.avgPrice) * qty;
+    a.qty = Math.max(0, a.qty - qty);
+    if (a.qty === 0) a.closed = true;
+  }
+
+  fin.operations.push({ id: uid(), assetId: a.id, name: a.name, ticker: a.ticker || a.name, currency: a.currency, type, qty, price, date, realizedPL, note: document.getElementById('oNote').value.trim() });
+  closeModal('opModal');
+  e.target.reset();
+  recordSnapshot(false);
+  saveFin('Operação registrada');
+});
+
+document.getElementById('divForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = fin.assets.find(x => x.id === document.getElementById('dAssetId').value);
+  if (!a) return;
+  fin.dividends.push({
+    id: uid(),
+    assetId: a.id,
+    name: a.name,
+    ticker: a.ticker || a.name,
+    currency: a.currency,
+    type: document.getElementById('dType').value,
+    date: document.getElementById('dDate').value || dayKey(),
+    amount: Math.max(0.01, Number(document.getElementById('dAmount').value) || 0)
+  });
+  closeModal('divModal');
+  e.target.reset();
+  recordSnapshot(false);
+  saveFin('Provento registrado');
+});
+
+/* ================= NAVIGATION & EVENTS ================= */
+function switchView(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.toggle('active', x.id === v));
+  document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === v));
+  const titles = {
+    home: 'Visão geral',
+    goals: 'Metas do mês',
+    retrospective: 'Retrospectiva mensal',
+    finance: 'Mindyna Finance'
+  };
+  const eyebrows = {
+    home: 'SEU ESPAÇO PESSOAL',
+    goals: 'PLANEJAMENTO E FOCO',
+    retrospective: 'EVOLUÇÃO MENSAL',
+    finance: 'INVESTIMENTOS E PATRIMÔNIO'
+  };
+  document.getElementById('pageTitle').textContent = titles[v] || 'Visão geral';
+  document.getElementById('pageEyebrow').textContent = eyebrows[v] || 'SEU ESPAÇO PESSOAL';
+  if (v === 'finance') renderFinance();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', e => {
+  const nav = e.target.closest('[data-view]');
+  if (nav) {
+    switchView(nav.dataset.view);
+    return;
+  }
+  const closeBtn = e.target.closest('[data-close]');
+  if (closeBtn) {
+    closeModal(closeBtn.dataset.close);
+    return;
+  }
+  const actionBtn = e.target.closest('[data-action]');
+  if (actionBtn) {
+    const act = actionBtn.dataset.action;
+    const id = actionBtn.dataset.id;
+    if (act === 'open-asset') openAssetModal();
+    else if (act === 'open-op') openOpModal();
+    else if (act === 'open-div') openDivModal();
+    else if (act === 'record-snapshot') recordSnapshot(true);
+    else if (act === 'detail') openDetailModal(id);
+    else if (act === 'price') openPriceModal(id);
+    else if (act === 'edit') openAssetModal(id);
+    else if (act === 'close-pos') closePosition(id);
+    else if (act === 'delete-asset') deleteAsset(id);
+    else if (act === 'delete-op') deleteOp(id);
+    else if (act === 'delete-div') deleteDiv(id);
+    else if (act === 'open-settings') { syncSettingsForm(); document.getElementById('settingsModal').classList.add('open'); }
+    else if (act === 'test-notif') testNotification();
+    else if (act === 'export-backup') exportBackup();
+    else if (act === 'import-backup') document.getElementById('importBackupInput').click();
+    else if (act === 'clean-closed') cleanClosedAssets();
+    else if (act === 'lock-account') lockAccount();
+    return;
+  }
+  const ftab = e.target.closest('[data-fintab]');
+  if (ftab) {
+    const t = ftab.dataset.fintab;
+    document.querySelectorAll('#finTabs button').forEach(b => b.classList.toggle('active', b === ftab));
+    document.querySelectorAll('.fin-sub').forEach(s => s.classList.toggle('active', s.id === `fin-${t}`));
+    return;
+  }
+  const curBtn = e.target.closest('[data-cur]');
+  if (curBtn) {
+    fin.displayCurrency = curBtn.dataset.cur;
+    localStorage.setItem(FIN_KEY, JSON.stringify(fin));
+    renderFinance();
+    return;
+  }
+  const h = e.target.closest('[data-habit]');
+  if (h && +h.dataset.habit === 0) {
+    const d = todayData();
+    d.habits[0] = !d.habits[0];
+    if (d.habits[0]) state.monthly.workouts++;
+    else state.monthly.workouts = Math.max(0, state.monthly.workouts - 1);
+    save();
+    return;
+  }
+  const w = e.target.closest('[data-water]');
+  if (w) {
+    const a = +w.dataset.water;
+    todayData().water += a;
+    state.monthly.water += a;
+    save();
+    return;
+  }
+  const p = e.target.closest('[data-pages]');
+  if (p) {
+    const amount = +p.dataset.pages;
+    todayData().pages = (todayData().pages || 0) + amount;
+    state.monthly.pages += amount;
+    save();
+    return;
+  }
+  const s = e.target.closest('[data-study]');
+  if (s) {
+    const amount = +s.dataset.study;
+    todayData().study = (todayData().study || 0) + amount;
+    state.monthly.study += amount;
+    save();
+    return;
+  }
+  if (e.target.id === 'resetWater') {
+    state.monthly.water = Math.max(0, state.monthly.water - todayData().water);
+    todayData().water = 0;
+    save();
+  }
+  if (e.target.id === 'resetPages') {
+    state.monthly.pages = Math.max(0, state.monthly.pages - (todayData().pages || 0));
+    todayData().pages = 0;
+    save();
+  }
+  if (e.target.id === 'resetStudy') {
+    state.monthly.study = Math.max(0, state.monthly.study - (todayData().study || 0));
+    todayData().study = 0;
+    save();
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.dataset.goal) {
+    state.goals[e.target.dataset.goal] = Math.max(1, parseInt(e.target.value, 10) || 1);
+    save();
+  }
+  if (e.target.id === 'dailyReadingGoal') {
+    const val = Math.max(1, parseInt(e.target.value, 10) || 1);
+    state.dailyGoals.pages = val;
+    e.target.value = val;
+    save();
+  }
+  if (e.target.id === 'dailyStudyGoal') {
+    const val = Math.max(1, parseInt(e.target.value, 10) || 1);
+    state.dailyGoals.study = val;
+    e.target.value = val;
+    save();
+  }
+  if (e.target.id === 'dailyWaterGoal') {
+    const val = Math.max(100, parseInt(e.target.value, 10) || 2000);
+    state.dailyGoals.water = val;
+    e.target.value = val;
+    save();
+  }
+  if (e.target.id === 'cfgDefaultCurrency') {
+    fin.displayCurrency = e.target.value === 'USD' ? 'USD' : 'BRL';
+    localStorage.setItem(FIN_KEY, JSON.stringify(fin));
+    renderFinance();
+    toast('Moeda padrão atualizada');
+  }
+  if (e.target.id === 'cfgNotifEnabled') {
+    state.settings.notifications.enabled = e.target.checked;
+    if (e.target.checked && 'Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+    save();
+  }
+  if (e.target.id === 'cfgNotifWater') {
+    state.settings.notifications.waterReminder = e.target.checked;
+    save();
+  }
+  if (e.target.id === 'cfgNotifHabit') {
+    state.settings.notifications.habitReminder = e.target.checked;
+    save();
+  }
+  if (e.target.id === 'cfgNotifTime') {
+    state.settings.notifications.reminderTime = e.target.value || '20:00';
+    save();
+  }
+  if (e.target.id === 'cfgUiScale') {
+    state.settings.uiScale = e.target.value || 'standard';
+    applyUiScale(state.settings.uiScale);
+    save();
+  }
+});
+
+document.getElementById('importBackupInput').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  handleImportFile(file);
+  e.target.value = '';
+});
+
+document.getElementById('reflection').addEventListener('input', e => {
+  state.reflection = e.target.value;
+  localStorage.setItem(KEY, JSON.stringify(state));
+});
+document.getElementById('cfgUiScale').addEventListener('input', e => {
+  state.settings.uiScale = e.target.value || 'standard';
+  applyUiScale(state.settings.uiScale);
+  localStorage.setItem(KEY, JSON.stringify(state));
+  toast('Escala aplicada');
+});
+
+document.getElementById('cfgUserName').addEventListener('input', e => {
+  state.settings.userName = e.target.value;
+  localStorage.setItem(KEY, JSON.stringify(state));
+  render();
+});
+
+(function initFriendlyTimePicker() {
+  const btn = document.getElementById('cfgNotifTimeBtn');
+  const pop = document.getElementById('timePickerPopover');
+  const closeBtn = document.getElementById('closeTimePickerBtn');
+  const applyBtn = document.getElementById('applyTimePickerBtn');
+  const quickGrid = document.getElementById('timeQuickGrid');
+  const hourSel = document.getElementById('tpHour');
+  const minSel = document.getElementById('tpMinute');
+  const hiddenInput = document.getElementById('cfgNotifTime');
+  const displayEl = document.getElementById('cfgNotifTimeDisplay');
+  if (!btn || !pop || !hourSel || !minSel || !quickGrid) return;
+
+  const presets = ['07:30', '09:00', '12:00', '18:00', '20:00', '21:30'];
+  quickGrid.innerHTML = presets.map(t => `<button type="button" class="time-quick-btn" data-preset="${t}">${t}</button>`).join('');
+
+  hourSel.innerHTML = Array.from({ length: 24 }, (_, h) => {
+    const hh = String(h).padStart(2, '0');
+    return `<option value="${hh}">${hh}h</option>`;
+  }).join('');
+
+  minSel.innerHTML = ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']
+    .map(m => `<option value="${m}">${m} min</option>`).join('');
+
+  function syncPickerFromValue(val) {
+    const parts = (val || '20:00').split(':');
+    const hh = String(Math.min(23, Math.max(0, parseInt(parts[0], 10) || 0))).padStart(2, '0');
+    const rawM = parseInt(parts[1], 10) || 0;
+    const snappedM = String(Math.min(55, Math.round(rawM / 5) * 5)).padStart(2, '0');
+    hourSel.value = hh;
+    minSel.value = minSel.querySelector(`option[value="${snappedM}"]`) ? snappedM : '00';
+    quickGrid.querySelectorAll('[data-preset]').forEach(qb => {
+      qb.classList.toggle('active', qb.dataset.preset === `${hh}:${snappedM}`);
+    });
+  }
+
+  function setReminderTime(val) {
+    const clean = /^\d{2}:\d{2}$/.test(val) ? val : '20:00';
+    hiddenInput.value = clean;
+    if (displayEl) displayEl.textContent = clean;
+    state.settings.notifications.reminderTime = clean;
+    save();
+  }
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const cur = hiddenInput.value || (state.settings.notifications && state.settings.notifications.reminderTime) || '20:00';
+    syncPickerFromValue(cur);
+    const willOpen = !pop.classList.contains('open');
+    pop.classList.toggle('open', willOpen);
+    btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+
+  quickGrid.addEventListener('click', e => {
+    const qb = e.target.closest('[data-preset]');
+    if (!qb) return;
+    setReminderTime(qb.dataset.preset);
+    pop.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+
+  applyBtn.addEventListener('click', () => {
+    setReminderTime(`${hourSel.value}:${minSel.value}`);
+    pop.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    pop.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+
+  document.addEventListener('click', e => {
+    if (pop.classList.contains('open') && !pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+      pop.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  }
+});
+
+
+document.querySelectorAll('#authTabs button').forEach(b => {
+  b.addEventListener('click', () => setAuthMode(b.dataset.authmode));
+});
+['authName', 'authPass', 'authPassConfirm'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updateAuthRules);
+});
+document.getElementById('authForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const errEl = document.getElementById('authError');
+  const btn = document.getElementById('authSubmitBtn');
+  errEl.textContent = '';
+  const nameDisplay = (document.getElementById('authName').value || '').trim().replace(/\s+/g, ' ');
+  const nameKey = normalizeName(nameDisplay);
+  const pw = document.getElementById('authPass').value || '';
+  const pw2 = document.getElementById('authPassConfirm').value || '';
+
+  if (!nameKey || nameDisplay.length < 2) {
+    errEl.textContent = 'Informe um nome com pelo menos 2 caracteres.';
+    return;
+  }
+
+  btn.disabled = true;
+  try {
+    if (authMode === 'register') {
+      const pol = validatePasswordPolicy(pw);
+      if (!pol.hasUpper || !pol.hasLower) {
+        errEl.textContent = 'A senha deve conter pelo menos uma letra maiúscula e uma minúscula.';
+        return;
+      }
+      if (!pol.hasLen) {
+        errEl.textContent = 'A senha deve ter pelo menos 6 caracteres.';
+        return;
+      }
+      if (pw !== pw2) {
+        errEl.textContent = 'As senhas não coincidem.';
+        return;
+      }
+      const res = await mindynaCloud.register(nameDisplay, pw);
+      state.settings.userName = res.displayName;
+      localStorage.setItem(KEY, JSON.stringify(state));
+      hideAuthGate();
+      document.getElementById('authForm').reset();
+      render();
+      toast(`Conta criada na nuvem: ${res.displayName}`);
+    } else {
+      const res = await mindynaCloud.login(nameDisplay, pw);
+      state.settings.userName = res.displayName;
+      localStorage.setItem(KEY, JSON.stringify(state));
+      hideAuthGate();
+      document.getElementById('authForm').reset();
+      render();
+      toast(`Bem-vindo, ${res.displayName}`);
+    }
+  } catch (err) {
+    const msg = String((err && err.message) || err || 'Falha na autenticação.');
+    if (msg.includes('profiles_username_norm_key') || msg.includes('duplicate')) {
+      errEl.textContent = 'Já existe uma conta com esse nome na nuvem.';
+    } else if (msg.includes('Invalid login credentials')) {
+      errEl.textContent = 'Nome ou senha incorretos.';
+    } else {
+      errEl.textContent = msg;
+    }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+render();
+renderFinance();
+showAuthGate('login');
+(async () => {
+  try {
+    const user = await mindynaCloud.getSessionUser();
+    if (user) {
+      try {
+        await mindynaCloud.pullState();
+        mindynaCloud.setBadge('Nuvem: ok', 'green');
+      } catch {
+        mindynaCloud.setBadge('Offline: fila', 'yellow');
+      }
+      hideAuthGate();
+      return;
+    }
+  } catch {}
+  showAuthGate('login');
+})();
+
+
+</script>
+</body>
+</html>

@@ -132,25 +132,38 @@ tr:last-child td{border-bottom:0}
 .summary-list{display:grid;gap:9px;margin-top:6px}
 .summary-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid #222530}
 .summary-row:last-child{border:0}
-.cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.cal-nav{display:flex;align-items:center;gap:8px}
-.cal-title{font-weight:700;color:var(--accent-light);font-size:14px;min-width:130px;text-align:center}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cal-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cal-title{font-weight:700;color:var(--accent-light);font-size:15px;min-width:148px;text-align:center;text-transform:capitalize}
+.cal-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cal-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cal-filter-btn{border:1px solid var(--line);background:#11131a;color:var(--muted);border-radius:999px;padding:5px 11px;font-size:11.5px;transition:.15s}
+.cal-filter-btn:hover{border-color:var(--accent);color:var(--text)}
+.cal-filter-btn.active{background:#252136;border-color:var(--accent);color:var(--accent-light);font-weight:650}
 .cal-wrap{overflow-x:auto}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));gap:6px;min-width:660px}
-.cal-dow{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;padding:4px 6px;font-weight:600}
-.cal-day{background:#11131a;border:1px solid var(--line);border-radius:10px;padding:7px;min-height:82px;display:flex;flex-direction:column;gap:6px;transition:.15s}
-.cal-day.outside{opacity:.42;background:#0d0e13}
-.cal-day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px #a78bfa44}
-.cal-day.done{border-color:#3a6b54;background:#14211b}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(98px,1fr));gap:7px;min-width:680px}
+.cal-dow{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;padding:4px 6px;font-weight:650;text-align:center}
+.cal-day{background:#11131a;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:98px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:.15s}
+.cal-day:hover{border-color:#3d4154}
+.cal-day.outside{opacity:.38;background:#0d0e13}
+.cal-day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px #a78bfa55}
+.cal-day.done{border-color:#3b7559;background:linear-gradient(180deg,#15241d 0%,#111915 100%)}
 .cal-day-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
-.cal-day.today .cal-day-num{color:var(--accent-light);font-weight:700}
-.cal-chip{display:flex;align-items:center;gap:6px;width:100%;border:1px solid #2e3242;background:#1b1e29;color:var(--text);border-radius:8px;padding:5px 6px;font-size:11px;text-align:left;transition:.15s}
-.cal-chip:hover{border-color:var(--accent)}
-.cal-chip.done{background:#1c3329;border-color:var(--green);color:var(--green)}
-.cal-box{width:14px;height:14px;border-radius:4px;border:1px solid #5a5e70;display:grid;place-items:center;font-size:10px;flex-shrink:0}
-.cal-chip.done .cal-box{background:var(--green);border-color:var(--green);color:#0f2419;font-weight:700}
-.cal-tag{align-self:flex-start;font-size:9px;font-weight:700;letter-spacing:.5px;padding:2px 5px;border-radius:5px;background:#2b1b1e;color:var(--red)}
-@media(max-width:640px){.cal-grid{grid-template-columns:repeat(7,minmax(78px,1fr));min-width:560px;gap:5px}.cal-day{min-height:74px;padding:5px}}
+.cal-day.today .cal-day-num{color:var(--accent-light);font-weight:750}
+.cal-type-badge{font-size:10px;font-weight:600;padding:3px 7px;border-radius:7px;background:#232033;color:var(--accent-light);display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-day.done .cal-type-badge{background:#1c362a;color:var(--green)}
+.cal-note-preview{font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-day-actions{display:flex;gap:4px;align-items:center}
+.cal-toggle-btn{flex:1;border:1px solid #303445;background:#1a1d28;color:var(--text);border-radius:8px;padding:5px 7px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:.15s}
+.cal-toggle-btn:hover{border-color:var(--accent)}
+.cal-toggle-btn.done{background:var(--green);border-color:var(--green);color:#0f2419}
+.cal-edit-btn{border:1px solid #303445;background:#161922;color:var(--muted);border-radius:8px;padding:5px 7px;font-size:11px}
+.cal-edit-btn:hover{border-color:var(--accent);color:var(--accent-light)}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.cal-swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
+@media(max-width:640px){.cal-grid{grid-template-columns:repeat(7,minmax(84px,1fr));min-width:588px;gap:5px}.cal-day{min-height:88px;padding:6px}}
+
 
 @media(max-width:960px){
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -494,7 +507,7 @@ input,textarea,select{font-size:16px !important}
         <div class="card"><div class="stat-head"><span class="stat-title">Minutos de estudo</span></div><div class="metric" id="retStudy">0</div><div class="stat-sub">meta mensal</div></div>
         <div class="card"><div class="stat-head"><span class="stat-title">Água registrada</span></div><div class="metric" id="retWater">0 L</div><div class="stat-sub">meta mensal</div></div>
       </div>
-      <div class="section-head"><h2>Calendário de treinos</h2><small>Sincronizado com a rotina da Visão geral</small></div>
+      <div class="section-head"><h2>Calendário de treinos</h2><small>Somente leitura — marque o treino do dia na aba Visão geral</small></div>
       <div class="card" id="workoutCalendarCard">
         <div class="cal-head">
           <div class="cal-nav">
@@ -503,17 +516,28 @@ input,textarea,select{font-size:16px !important}
             <button type="button" class="btn sm" id="calNextMonth" aria-label="Próximo mês">›</button>
             <button type="button" class="btn sm" id="calTodayBtn">Hoje</button>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="pill green" id="calMonthCount">0 dias treinados</span>
-            <span class="muted" style="font-size:11px">Clique para marcar/desmarcar</span>
+          <div class="cal-stats">
+            <span class="pill green" id="calMonthCount">0 dias</span>
+            <span class="pill" id="calStreakCount">Seq.: 0d</span>
+            <span class="pill muted" id="calTotalMinutes">0 min</span>
           </div>
+        </div>
+        <div class="cal-filters" id="calFilters">
+          <button type="button" class="cal-filter-btn active" data-cal-filter="all">Todos</button>
+          <button type="button" class="cal-filter-btn" data-cal-filter="Musculação">Musculação</button>
+          <button type="button" class="cal-filter-btn" data-cal-filter="Cardio">Cardio</button>
+          <button type="button" class="cal-filter-btn" data-cal-filter="Mobilidade">Mobilidade</button>
+          <button type="button" class="cal-filter-btn" data-cal-filter="Esporte">Esporte</button>
         </div>
         <div class="cal-wrap">
           <div class="cal-grid" id="workoutCalendarGrid"></div>
         </div>
-      </div>
-
-            <div class="section-head"><h2>Reflexão mensal</h2><small>Suas observações ficam salvas automaticamente</small></div>
+        <div class="cal-legend">
+          <span><i class="cal-swatch" style="background:var(--green)"></i> Concluído</span>
+          <span><i class="cal-swatch" style="background:var(--accent)"></i> Hoje</span>
+          <span><i class="cal-swatch" style="background:#232033;border:1px solid var(--line)"></i> Sem treino</span>
+        </div>
+      </div><div class="section-head"><h2>Reflexão mensal</h2><small>Suas observações ficam salvas automaticamente</small></div>
       <div class="card">
         <label for="reflection" class="muted" style="font-size:12px">O que funcionou bem? O que quero melhorar no próximo mês?</label>
         <textarea id="reflection" class="reflection" placeholder="Escreva sua reflexão aqui..."></textarea>
@@ -574,6 +598,50 @@ input,textarea,select{font-size:16px !important}
 </nav>
 
 <div class="toast" id="toast">Salvo</div>
+
+<div class="modal-backdrop" id="workoutModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="workoutModalTitle">Detalhes do treino</h3>
+      <button class="btn sm" data-close="workoutModal">✕</button>
+    </div>
+    <form id="workoutForm">
+      <input type="hidden" id="wDayKey">
+      <div class="form-grid">
+        <div class="field">
+          <label for="wType">Tipo de treino</label>
+          <select id="wType">
+            <option value="Exercício">Exercício</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Mobilidade">Mobilidade</option>
+            <option value="Esporte">Esporte</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wDuration">Duração (min)</label>
+          <input type="number" min="0" max="600" step="5" id="wDuration" placeholder="Ex.: 45">
+        </div>
+        <div class="field full">
+          <label for="wNote">Observação / ficha rápida</label>
+          <textarea id="wNote" rows="3" placeholder="Ex.: Treino A (peito/tríceps), 5km corrida..."></textarea>
+        </div>
+        <div class="field full">
+          <label class="settings-toggle" style="padding:2px 0">
+            <span>Marcar treino como concluído</span>
+            <input type="checkbox" id="wDone">
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn danger" id="wClearBtn">Limpar dia</button>
+        <button type="button" class="btn" data-close="workoutModal">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar treino</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 
 <!-- MODALS FINANCE (mantidos) -->
 <div class="modal-backdrop" id="assetModal"><div class="modal"><div class="modal-head"><h3 id="assetModalTitle">Adicionar ativo</h3><button class="btn sm" data-close="assetModal">✕</button></div><form id="assetForm"><input type="hidden" id="assetId"><div class="form-grid"><div class="field"><label>Nome do ativo *</label><input required id="aName"></div><div class="field"><label>Categoria *</label><select id="aCategory"><option>Renda fixa</option><option>Fundos imobiliários</option><option>Ações</option><option>ETFs</option><option>Fundos de investimento</option><option>Outros</option></select></div><div class="field"><label>Moeda *</label><select id="aCurrency"><option value="BRL">BRL</option><option value="USD">USD</option></select></div><div class="field"><label>Instituição</label><input id="aBroker"></div><div class="field"><label>Data</label><input type="date" id="aDate"></div><div class="field"><label>Quantidade *</label><input required type="number" step="any" min="0" id="aQty" value="0"></div><div class="field"><label>Preço médio</label><input type="number" step="any" min="0" id="aAvgPrice"></div><div class="field full"><label>Preço atual *</label><input required type="number" step="any" min="0" id="aCurrentPrice" value="0"></div></div><div class="modal-foot"><button type="button" class="btn" data-close="assetModal">Cancelar</button><button type="submit" class="btn primary">Salvar ativo</button></div></form></div></div>
@@ -871,9 +939,21 @@ function renderHealth() {
 }
 
 let calCursor = (() => { const n = new Date(); return { year: n.getFullYear(), month: n.getMonth() }; })();
+let calFilter = 'all';
 
 function makeDayKey(y, m, d) {
   return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+function ensureDayRecord(key) {
+  if (!state.days[key]) {
+    state.days[key] = { habits: [false, false, false], water: 0, waterLog: [], pages: 0, study: 0 };
+  }
+  if (!Array.isArray(state.days[key].habits)) state.days[key].habits = [false, false, false];
+  if (!state.days[key].workout || typeof state.days[key].workout !== 'object') {
+    state.days[key].workout = { type: 'Exercício', duration: 0, note: '' };
+  }
+  return state.days[key];
 }
 
 function recountMonthlyWorkouts() {
@@ -885,20 +965,46 @@ function recountMonthlyWorkouts() {
   state.monthly.workouts = count;
 }
 
-function toggleWorkoutDay(key) {
-  if (!state.days[key]) {
-    state.days[key] = { habits: [false, false, false], water: 0, waterLog: [], pages: 0, study: 0 };
+function computeWorkoutStreak() {
+  const ref = new Date();
+  let streak = 0;
+  for (let i = 0; i < 365; i++) {
+    const dt = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - i);
+    const key = makeDayKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    const day = state.days && state.days[key];
+    const done = !!(day && Array.isArray(day.habits) && day.habits[0]);
+    if (done) streak += 1;
+    else if (i === 0) continue;
+    else break;
   }
-  if (!Array.isArray(state.days[key].habits)) state.days[key].habits = [false, false, false];
-  state.days[key].habits[0] = !state.days[key].habits[0];
+  return streak;
+}
+
+function toggleWorkoutDay(key) {
+  const day = ensureDayRecord(key);
+  day.habits[0] = !day.habits[0];
   recountMonthlyWorkouts();
   save();
+}
+
+function openWorkoutModal(key) {
+  const day = ensureDayRecord(key);
+  const w = day.workout || {};
+  document.getElementById('wDayKey').value = key;
+  document.getElementById('workoutModalTitle').textContent = `Treino · ${fmtDate(key)}`;
+  document.getElementById('wType').value = w.type || 'Exercício';
+  document.getElementById('wDuration').value = w.duration || '';
+  document.getElementById('wNote').value = w.note || '';
+  document.getElementById('wDone').checked = !!day.habits[0];
+  document.getElementById('workoutModal').classList.add('open');
 }
 
 function renderWorkoutCalendar() {
   const grid = document.getElementById('workoutCalendarGrid');
   const title = document.getElementById('calMonthTitle');
   const countEl = document.getElementById('calMonthCount');
+  const streakEl = document.getElementById('calStreakCount');
+  const minsEl = document.getElementById('calTotalMinutes');
   if (!grid || !title) return;
 
   const { year, month } = calCursor;
@@ -910,11 +1016,11 @@ function renderWorkoutCalendar() {
   const todayStr = dayKey();
 
   title.textContent = firstOfMonth.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-
   const dows = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
 
   let monthDone = 0;
+  let monthMinutes = 0;
   const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
 
   for (let i = 0; i < totalCells; i++) {
@@ -936,31 +1042,45 @@ function renderWorkoutCalendar() {
     const key = makeDayKey(y, m, dayNum);
     const dayObj = state.days && state.days[key];
     const done = !!(dayObj && Array.isArray(dayObj.habits) && dayObj.habits[0]);
-    if (!outside && done) monthDone += 1;
+    const w = (dayObj && dayObj.workout) || {};
+    const wType = done ? (w.type || 'Exercício') : 'Descanso';
+    const wDur = Number(w.duration) || 0;
+    const wNote = (w.note || '').trim();
+    const hasCustom = !!(w.note || w.duration || done);
 
+    if (!outside && done) {
+      monthDone += 1;
+      monthMinutes += wDur;
+    }
+
+    const matchesFilter = calFilter === 'all' || (done && wType === calFilter);
     const isToday = key === todayStr;
     const classes = ['cal-day'];
     if (outside) classes.push('outside');
     if (isToday) classes.push('today');
     if (done) classes.push('done');
+    if (!matchesFilter && !outside) classes.push('outside');
+
+    const badgeText = done ? `Exercício${wDur ? ` · ${wDur}m` : ''}` : 'Descanso';
 
     html += `
       <div class="${classes.join(' ')}">
         <div class="cal-day-top">
           <span class="cal-day-num">${isToday ? 'Hoje · ' : ''}${dayNum}</span>
-          ${isToday ? '<span class="pill" style="padding:1px 6px;font-size:9px">HOJE</span>' : ''}
+          ${done ? '<span class="pill green" style="padding:1px 6px;font-size:9px">✓</span>' : ''}
         </div>
-        <button type="button" class="cal-chip ${done ? 'done' : ''}" data-cal-day="${key}" aria-pressed="${done}">
-          <span class="cal-box">${done ? '✓' : ''}</span>
-          <span>Treinar</span>
-        </button>
-        ${!done && !outside ? '<span class="cal-tag">ALTA</span>' : ''}
+        <div>
+          <div class="cal-type-badge" title="${badgeText.replace(/"/g, '&quot;')}">${badgeText}</div>
+          ${wNote ? `<div class="cal-note-preview" title="${wNote.replace(/"/g, '&quot;')}">${wNote}</div>` : ''}
+        </div>
       </div>
     `;
   }
 
   grid.innerHTML = html;
-  if (countEl) countEl.textContent = `${monthDone} dia(s) treinados`;
+  if (countEl) countEl.textContent = `${monthDone} dia(s)`;
+  if (streakEl) streakEl.textContent = `Seq.: ${computeWorkoutStreak()}d`;
+  if (minsEl) minsEl.textContent = `${monthMinutes} min`;
 }
 
 function render() {
@@ -974,7 +1094,7 @@ function render() {
 
   const workoutDone = !!d.habits[0];
   document.getElementById('habitList').innerHTML = `
-    <div class="habit"><button class="check ${workoutDone ? 'done' : ''}" data-habit="0">${workoutDone ? '✓' : ''}</button><div class="grow"><strong>Treino ou movimento</strong><small>Cuide do corpo (manual)</small></div><span class="pill ${workoutDone ? 'green' : 'muted'}">${workoutDone ? 'concluído' : 'não iniciado'}</span></div>
+    <div class="habit"><button class="check ${workoutDone ? 'done' : ''}" data-habit="0">${workoutDone ? '✓' : ''}</button><div class="grow"><strong>Treino ou movimento</strong><small>Cuide do corpo (marque aqui para refletir na retrospectiva)</small></div><button type="button" class="btn sm" data-cal-edit="${dayKey()}" title="Detalhes do treino de hoje">Detalhes</button><span class="pill ${workoutDone ? 'green' : 'muted'}">${workoutDone ? 'concluído' : 'não iniciado'}</span></div>
     <div class="habit"><div class="grow"><strong>Leitura</strong><small>${pages} / ${dg.pages} páginas hoje</small><div class="progress"><span style="width:${Math.min(100, Math.round(pages / dg.pages * 100))}%"></span></div></div><span class="pill ${rStatus.cls}">${rStatus.label}</span></div>
     <div class="habit"><div class="grow"><strong>Estudos</strong><small>${study} / ${dg.study} minutos hoje</small><div class="progress"><span style="width:${Math.min(100, Math.round(study / dg.study * 100))}%"></span></div></div><span class="pill ${sStatus.cls}">${sStatus.label}</span></div>
   `;
@@ -1162,8 +1282,16 @@ document.addEventListener('click', e => {
     d.water = 0; d.waterLog = []; save();
   }
   const h = e.target.closest('[data-habit]');
-  const calDay = e.target.closest('[data-cal-day]');
-  if (calDay) { toggleWorkoutDay(calDay.dataset.calDay); return; }
+  const calFilterBtn = e.target.closest('[data-cal-filter]');
+  if (calFilterBtn) {
+    calFilter = calFilterBtn.dataset.calFilter;
+    document.querySelectorAll('#calFilters .cal-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.calFilter === calFilter));
+    renderWorkoutCalendar();
+    return;
+  }
+  const calEdit = e.target.closest('[data-cal-edit]');
+  if (calEdit) { openWorkoutModal(calEdit.dataset.calEdit); return; }
+
   if (e.target.id === 'calPrevMonth') {
     calCursor.month -= 1;
     if (calCursor.month < 0) { calCursor.month = 11; calCursor.year -= 1; }
@@ -1222,6 +1350,33 @@ document.addEventListener('input', e => {
     syncSettingsForm();
   }
 });
+
+document.getElementById('workoutForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const key = document.getElementById('wDayKey').value;
+  if (!key) return;
+  const day = ensureDayRecord(key);
+  day.workout = {
+    type: document.getElementById('wType').value || 'Exercício',
+    duration: Math.max(0, parseInt(document.getElementById('wDuration').value, 10) || 0),
+    note: (document.getElementById('wNote').value || '').trim()
+  };
+  day.habits[0] = !!document.getElementById('wDone').checked;
+  recountMonthlyWorkouts();
+  closeModal('workoutModal');
+  save();
+});
+document.getElementById('wClearBtn').addEventListener('click', () => {
+  const key = document.getElementById('wDayKey').value;
+  if (!key) return;
+  const day = ensureDayRecord(key);
+  day.workout = { type: 'Exercício', duration: 0, note: '' };
+  day.habits[0] = false;
+  recountMonthlyWorkouts();
+  closeModal('workoutModal');
+  save();
+});
+
 render();
 renderFinance();
 </script>

@@ -132,6 +132,25 @@ tr:last-child td{border-bottom:0}
 .summary-list{display:grid;gap:9px;margin-top:6px}
 .summary-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid #222530}
 .summary-row:last-child{border:0}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.cal-title{font-weight:700;color:var(--accent-light);font-size:14px;min-width:130px;text-align:center}
+.cal-wrap{overflow-x:auto}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));gap:6px;min-width:660px}
+.cal-dow{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;padding:4px 6px;font-weight:600}
+.cal-day{background:#11131a;border:1px solid var(--line);border-radius:10px;padding:7px;min-height:82px;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.cal-day.outside{opacity:.42;background:#0d0e13}
+.cal-day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px #a78bfa44}
+.cal-day.done{border-color:#3a6b54;background:#14211b}
+.cal-day-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.cal-day.today .cal-day-num{color:var(--accent-light);font-weight:700}
+.cal-chip{display:flex;align-items:center;gap:6px;width:100%;border:1px solid #2e3242;background:#1b1e29;color:var(--text);border-radius:8px;padding:5px 6px;font-size:11px;text-align:left;transition:.15s}
+.cal-chip:hover{border-color:var(--accent)}
+.cal-chip.done{background:#1c3329;border-color:var(--green);color:var(--green)}
+.cal-box{width:14px;height:14px;border-radius:4px;border:1px solid #5a5e70;display:grid;place-items:center;font-size:10px;flex-shrink:0}
+.cal-chip.done .cal-box{background:var(--green);border-color:var(--green);color:#0f2419;font-weight:700}
+.cal-tag{align-self:flex-start;font-size:9px;font-weight:700;letter-spacing:.5px;padding:2px 5px;border-radius:5px;background:#2b1b1e;color:var(--red)}
+@media(max-width:640px){.cal-grid{grid-template-columns:repeat(7,minmax(78px,1fr));min-width:560px;gap:5px}.cal-day{min-height:74px;padding:5px}}
 
 @media(max-width:960px){
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -203,18 +222,6 @@ tr:last-child td{border-bottom:0}
 .settings-anchor-bar a:hover{border-color:var(--accent)}
 @media(max-width:640px){.settings-grid{grid-template-columns:1fr}}
 
-.auth-gate{position:fixed;inset:0;background:radial-gradient(circle at 20% 15%,#262138 0%,#0d0e12 60%);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
-.auth-locked .shell,.auth-locked .mobile-nav{display:none!important}
-.auth-gate.open{display:flex}
-.auth-card{width:100%;max-width:430px;background:var(--panel);border:1px solid #353848;border-radius:18px;padding:24px;box-shadow:0 24px 60px #000000b8}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#101116;border:1px solid var(--line);border-radius:10px;padding:4px;margin:14px 0 18px}
-.auth-tabs button{border:0;background:transparent;color:var(--muted);padding:8px;border-radius:7px;font-size:13px;font-weight:600}
-.auth-tabs button.active{background:var(--accent2);color:#fff}
-.auth-rules{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12px;display:grid;gap:4px}
-.auth-rules li.ok{color:var(--green)}
-.auth-error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}
-.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;font-size:11px;color:var(--muted)}
-
 html, body{
   -webkit-tap-highlight-color:transparent;
   overscroll-behavior-y:none;
@@ -239,9 +246,8 @@ input,textarea,select{font-size:16px !important}
 @media(max-width:640px){.health-pillars{grid-template-columns:1fr}}
 
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="auth-locked">
+<body>
 <div class="shell">
   <aside class="side">
     <div class="brand"><div class="logo">✳</div>mindyna. <span class="pill" style="font-size:10px;padding:2px 7px;margin-left:auto">BETA</span></div>
@@ -267,8 +273,6 @@ input,textarea,select{font-size:16px !important}
       <div style="display:flex;align-items:center;gap:10px">
         <div class="date" id="today"></div>
         <button class="settings-btn" id="openSettingsBtn" data-action="open-settings" title="Configurações e backup" aria-label="Configurações e backup">⚙</button>
-        <span class="pill muted" id="cloudSyncBadge" title="Estado da sincronização com o Supabase">Nuvem: local</span>
-        <button class="btn sm" id="lockAccountBtn" data-action="lock-account" title="Bloquear ou trocar conta">Sair</button>
       </div>
     </header>
 
@@ -490,7 +494,26 @@ input,textarea,select{font-size:16px !important}
         <div class="card"><div class="stat-head"><span class="stat-title">Minutos de estudo</span></div><div class="metric" id="retStudy">0</div><div class="stat-sub">meta mensal</div></div>
         <div class="card"><div class="stat-head"><span class="stat-title">Água registrada</span></div><div class="metric" id="retWater">0 L</div><div class="stat-sub">meta mensal</div></div>
       </div>
-      <div class="section-head"><h2>Reflexão mensal</h2><small>Suas observações ficam salvas automaticamente</small></div>
+      <div class="section-head"><h2>Calendário de treinos</h2><small>Sincronizado com a rotina da Visão geral</small></div>
+      <div class="card" id="workoutCalendarCard">
+        <div class="cal-head">
+          <div class="cal-nav">
+            <button type="button" class="btn sm" id="calPrevMonth" aria-label="Mês anterior">‹</button>
+            <span class="cal-title" id="calMonthTitle">Mês</span>
+            <button type="button" class="btn sm" id="calNextMonth" aria-label="Próximo mês">›</button>
+            <button type="button" class="btn sm" id="calTodayBtn">Hoje</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill green" id="calMonthCount">0 dias treinados</span>
+            <span class="muted" style="font-size:11px">Clique para marcar/desmarcar</span>
+          </div>
+        </div>
+        <div class="cal-wrap">
+          <div class="cal-grid" id="workoutCalendarGrid"></div>
+        </div>
+      </div>
+
+            <div class="section-head"><h2>Reflexão mensal</h2><small>Suas observações ficam salvas automaticamente</small></div>
       <div class="card">
         <label for="reflection" class="muted" style="font-size:12px">O que funcionou bem? O que quero melhorar no próximo mês?</label>
         <textarea id="reflection" class="reflection" placeholder="Escreva sua reflexão aqui..."></textarea>
@@ -549,34 +572,6 @@ input,textarea,select{font-size:16px !important}
   <button data-view="retrospective"><span>◷</span>Retrospectiva</button>
   <button data-view="finance"><span>◈</span>Finance</button>
 </nav>
-
-<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="auth-card">
-    <div class="brand" style="padding:0;margin-bottom:6px"><div class="logo">✳</div>mindyna. <span class="pill" style="font-size:10px;padding:2px 7px;margin-left:auto">CONTA</span></div>
-    <h2 id="authTitle" style="margin:6px 0 4px;font-size:20px;color:var(--accent-light)">Entre ou crie sua conta</h2>
-    <p class="muted" style="margin:0;font-size:12.5px">Sincronização ativa via Supabase entre PC e APK (com fila offline).</p>
-    <div class="auth-tabs" id="authTabs">
-      <button type="button" data-authmode="register">Criar conta</button>
-      <button type="button" data-authmode="login">Entrar</button>
-    </div>
-    <form id="authForm" novalidate>
-      <div class="form-grid" style="grid-template-columns:1fr">
-        <div class="field"><label for="authName">Nome (único) *</label><input id="authName" required autocomplete="username" placeholder="Ex.: Medyna"></div>
-        <div class="field"><label for="authPass">Senha *</label><input type="password" id="authPass" required autocomplete="new-password" placeholder="Mín. 6 chars, maiúscula e minúscula"></div>
-        <div class="field" id="authConfirmWrap"><label for="authPassConfirm">Repetir senha *</label><input type="password" id="authPassConfirm" required autocomplete="new-password" placeholder="Digite a senha novamente"></div>
-      </div>
-      <ul class="auth-rules" id="authRules">
-        <li id="ruleCase">Pelo menos 1 letra maiúscula e 1 minúscula</li>
-        <li id="ruleLen">Pelo menos 6 caracteres</li>
-        <li id="ruleUnique">Nome ainda não cadastrado neste dispositivo</li>
-        <li id="ruleMatch">Confirmação igual à senha</li>
-      </ul>
-      <div class="auth-error" id="authError"></div>
-      <div class="modal-foot" style="margin-top:12px"><button type="submit" class="btn primary" style="width:100%" id="authSubmitBtn">Criar conta e entrar</button></div>
-    </form>
-    <div class="auth-meta"><span id="authAccountCount">Conta na nuvem (Supabase)</span></div>
-  </div>
-</div>
 
 <div class="toast" id="toast">Salvo</div>
 
@@ -662,116 +657,11 @@ input,textarea,select{font-size:16px !important}
 </div>
 
 <script>
-const AUTH_KEY = 'mind_accounts_v01';
-const SESSION_KEY = 'mind_session_v01';
-let authMode = 'register';
-
 const DEFAULT_VISIBILITY = { tabGoals: true, tabHealth: true, tabRetrospective: true, tabFinance: true, secWater: true, secReadingStudy: true };
 const VISIBILITY_LABELS = {
   tabGoals: 'a aba Metas', tabHealth: 'a aba Saúde', tabRetrospective: 'a aba Retrospectiva', tabFinance: 'a aba Mindyna Finance',
   secWater: 'a seção de Hidratação', secReadingStudy: 'a seção de Leitura e estudos'
 };
-
-function loadAccounts() { try { return JSON.parse(localStorage.getItem(AUTH_KEY)) || []; } catch { return []; } }
-function normalizeName(name) { return String(name || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
-function validatePasswordPolicy(pw) { const s = String(pw || ''); return { hasUpper: /[A-ZÀ-Ü]/.test(s), hasLower: /[a-zà-ü]/.test(s), hasLen: s.length >= 6 }; }
-function setAuthMode(mode) {
-  authMode = mode;
-document.querySelectorAll('#authTabs button').forEach(b => b.classList.toggle('active', b.dataset.authmode === mode));
-  const isReg = mode === 'register';
-  document.getElementById('authConfirmWrap').style.display = isReg ? '' : 'none';
-  document.getElementById('authRules').style.display = isReg ? '' : 'none';
-  document.getElementById('authSubmitBtn').textContent = isReg ? 'Criar conta e entrar' : 'Entrar';
-  document.getElementById('authError').textContent = '';
-  updateAuthRules();
-}
-function updateAuthRules() {
-  const accounts = loadAccounts();
-  const norm = normalizeName(document.getElementById('authName').value || '');
-  const pw = document.getElementById('authPass').value || '';
-  const pw2 = document.getElementById('authPassConfirm').value || '';
-  const pol = validatePasswordPolicy(pw);
-  const exists = !!norm && accounts.some(a => a.nameKey === norm);
-  document.getElementById('authAccountCount').textContent = `${accounts.length} conta(s) local(is)`;
-  document.getElementById('ruleCase').classList.toggle('ok', pol.hasUpper && pol.hasLower);
-  document.getElementById('ruleLen').classList.toggle('ok', pol.hasLen);
-  const rU = document.getElementById('ruleUnique');
-  rU.classList.toggle('ok', !!norm && !exists);
-  rU.textContent = exists ? 'Nome já em uso por outra conta' : 'Nome ainda não cadastrado neste dispositivo';
-  document.getElementById('ruleMatch').classList.toggle('ok', !!pw && pw === pw2);
-}
-function showAuthGate(preferredMode = 'login') { document.body.classList.add('auth-locked'); setAuthMode(preferredMode); const g = document.getElementById('authGate'); g.classList.add('open'); g.style.display = 'flex'; updateAuthRules(); }
-function hideAuthGate() { document.body.classList.remove('auth-locked'); const g = document.getElementById('authGate'); g.classList.remove('open'); g.style.display = 'none'; }
-async function lockAccount() { await mindynaCloud.logout(); showAuthGate('login'); toast('Sessão encerrada'); }
-
-const SUPABASE_URL = 'https://kzizggplpluucugyojrr.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_GXtBzSEh-8G7JrVU3GwNRw_3CVlXefu';
-const PENDING_SYNC_KEY = 'mind_sync_pending_v01';
-
-const mindynaCloud = (() => {
-  const hasSdk = typeof window.supabase !== 'undefined' && typeof window.supabase.createClient === 'function';
-  const sb = hasSdk ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-  const syntheticEmail = (nameKey) => `${encodeURIComponent(nameKey)}.u@mindyna.local`;
-  function setBadge(text, cls = 'muted') { const el = document.getElementById('cloudSyncBadge'); if (el) { el.textContent = text; el.className = `pill ${cls}`; } }
-  async function isNameAvailable(name) {
-    const norm = normalizeName(name); if (!norm) return false;
-    if (!sb) return !loadAccounts().some(a => a.nameKey === norm);
-    const { data, error } = await sb.rpc('is_username_available', { p_name: norm });
-    if (error) throw error; return Boolean(data);
-  }
-  async function register(nameDisplay, password) {
-    const nameKey = normalizeName(nameDisplay); if (!sb) throw new Error('SDK do Supabase não carregou.');
-    if (!(await isNameAvailable(nameDisplay))) throw new Error('Já existe uma conta com esse nome.');
-    const { data, error } = await sb.auth.signUp({ email: syntheticEmail(nameKey), password, options: { data: { display_name: nameDisplay, username_norm: nameKey } } });
-    if (error) throw error;
-    const user = data.user || (await sb.auth.getUser()).data.user;
-    if (!user) throw new Error('Sem sessão ativa.');
-    await sb.from('profiles').insert({ id: user.id, display_name: nameDisplay, username_norm: nameKey });
-    await sb.from('mindyna_states').upsert({ user_id: user.id, mind_local: state, mind_finance: fin, updated_at: new Date().toISOString() });
-    sessionStorage.setItem(SESSION_KEY, nameKey); setBadge('Nuvem: ok', 'green');
-    return { user, displayName: nameDisplay, nameKey };
-  }
-  async function login(nameDisplay, password) {
-    const nameKey = normalizeName(nameDisplay); if (!sb) throw new Error('SDK do Supabase não carregou.');
-    const { data, error } = await sb.auth.signInWithPassword({ email: syntheticEmail(nameKey), password });
-    if (error) throw error;
-    const { data: prof } = await sb.from('profiles').select('display_name').eq('id', data.user.id).maybeSingle();
-    const displayName = (prof && prof.display_name) || nameDisplay;
-    sessionStorage.setItem(SESSION_KEY, nameKey); await pullState(); setBadge('Nuvem: ok', 'green');
-    return { user: data.user, displayName, nameKey };
-  }
-  async function logout() { if (sb) { try { await sb.auth.signOut(); } catch {} } sessionStorage.removeItem(SESSION_KEY); setBadge('Nuvem: saiu', 'muted'); }
-  async function pullState() {
-    if (!sb) return null;
-    const { data: { user } } = await sb.auth.getUser(); if (!user) return null;
-    const { data, error } = await sb.from('mindyna_states').select('mind_local, mind_finance, updated_at').eq('user_id', user.id).maybeSingle();
-    if (error || !data) return null;
-    const base = defaults();
-    if (data.mind_local && Object.keys(data.mind_local).length) {
-      state = { ...base, ...data.mind_local };
-      state.settings = {
-        ...base.settings, ...(data.mind_local.settings || {}),
-        visibility: { ...DEFAULT_VISIBILITY, ...((data.mind_local.settings && data.mind_local.settings.visibility) || {}) },
-        notifications: { ...base.settings.notifications, ...((data.mind_local.settings && data.mind_local.settings.notifications) || {}) }
-      };
-      localStorage.setItem(KEY, JSON.stringify(state));
-    }
-    if (data.mind_finance && Object.keys(data.mind_finance).length) { fin = { ...finDefaults(), ...data.mind_finance }; localStorage.setItem(FIN_KEY, JSON.stringify(fin)); }
-    render(); renderFinance();
-    return data;
-  }
-  async function pushState() {
-    localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify({ updatedAt: Date.now() }));
-    if (!sb || !navigator.onLine) { setBadge('Offline: fila', 'yellow'); return { queued: true }; }
-    const { data: { user } } = await sb.auth.getUser(); if (!user) { setBadge('Nuvem: local', 'muted'); return { queued: true }; }
-    const { error } = await sb.from('mindyna_states').upsert({ user_id: user.id, mind_local: state, mind_finance: fin, updated_at: new Date().toISOString() });
-    if (error) { setBadge('Nuvem: pendente', 'yellow'); return { queued: true }; }
-    localStorage.removeItem(PENDING_SYNC_KEY); setBadge('Nuvem: ok', 'green');
-    return { synced: true };
-  }
-  async function getSessionUser() { if (!sb) return null; try { const { data: { user } } = await sb.auth.getUser(); return user || null; } catch { return null; } }
-  return { sb, isNameAvailable, register, login, logout, pullState, pushState, getSessionUser, setBadge };
-})();
 
 const KEY = 'mind_local_v03';
 const FIN_KEY = 'mind_finance_v01';
@@ -816,7 +706,7 @@ const save = () => {
   d.habits[1] = (d.pages || 0) >= dg.pages;
   d.habits[2] = (d.study || 0) >= dg.study;
   localStorage.setItem(KEY, JSON.stringify(state));
-  render(); toast(); mindynaCloud.pushState().catch(() => {});
+  render(); toast();
 };
 function toast(msg = 'Salvo') { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 1400); }
 
@@ -868,7 +758,7 @@ function computeWaterPace(water, goal) {
 /* ================= FINANCE (mantido resumido) ================= */
 const finDefaults = () => ({ displayCurrency: 'BRL', assets: [], operations: [], dividends: [], snapshots: [] });
 let fin; try { fin = JSON.parse(localStorage.getItem(FIN_KEY)) || finDefaults(); } catch { fin = finDefaults(); }
-const saveFin = (msg = 'Salvo') => { localStorage.setItem(FIN_KEY, JSON.stringify(fin)); renderFinance(); toast(msg); mindynaCloud.pushState().catch(() => {}); };
+const saveFin = (msg = 'Salvo') => { localStorage.setItem(FIN_KEY, JSON.stringify(fin)); renderFinance(); toast(msg); };
 const fmtMoney = (v, cur) => new Intl.NumberFormat((cur || fin.displayCurrency || 'BRL') === 'BRL' ? 'pt-BR' : 'en-US', { style: 'currency', currency: cur || fin.displayCurrency || 'BRL' }).format(Number(v) || 0);
 const fmtNum = (v, d = 4) => Number(v || 0).toLocaleString('pt-BR', { maximumFractionDigits: d });
 const fmtDate = (iso) => { if (!iso) return '-'; const [y, m, d] = iso.slice(0, 10).split('-'); return `${d}/${m}/${y}`; };
@@ -980,6 +870,99 @@ function renderHealth() {
   const shy = document.getElementById('hSleepHygiene'); if (shy) shy.checked = !!h.sleepHygiene;
 }
 
+let calCursor = (() => { const n = new Date(); return { year: n.getFullYear(), month: n.getMonth() }; })();
+
+function makeDayKey(y, m, d) {
+  return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+function recountMonthlyWorkouts() {
+  const mk = monthKey();
+  let count = 0;
+  Object.entries(state.days || {}).forEach(([k, day]) => {
+    if (k.startsWith(mk + '-') && Array.isArray(day.habits) && day.habits[0]) count += 1;
+  });
+  state.monthly.workouts = count;
+}
+
+function toggleWorkoutDay(key) {
+  if (!state.days[key]) {
+    state.days[key] = { habits: [false, false, false], water: 0, waterLog: [], pages: 0, study: 0 };
+  }
+  if (!Array.isArray(state.days[key].habits)) state.days[key].habits = [false, false, false];
+  state.days[key].habits[0] = !state.days[key].habits[0];
+  recountMonthlyWorkouts();
+  save();
+}
+
+function renderWorkoutCalendar() {
+  const grid = document.getElementById('workoutCalendarGrid');
+  const title = document.getElementById('calMonthTitle');
+  const countEl = document.getElementById('calMonthCount');
+  if (!grid || !title) return;
+
+  const { year, month } = calCursor;
+  const firstOfMonth = new Date(year, month, 1);
+  const lastOfMonth = new Date(year, month + 1, 0);
+  const startDow = firstOfMonth.getDay();
+  const daysInMonth = lastOfMonth.getDate();
+  const prevLastDay = new Date(year, month, 0).getDate();
+  const todayStr = dayKey();
+
+  title.textContent = firstOfMonth.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+
+  const dows = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+  let monthDone = 0;
+  const totalCells = Math.ceil((startDow + daysInMonth) / 7) * 7;
+
+  for (let i = 0; i < totalCells; i++) {
+    let y = year, m = month, dayNum, outside = false;
+    if (i < startDow) {
+      dayNum = prevLastDay - (startDow - 1 - i);
+      m = month - 1;
+      if (m < 0) { m = 11; y -= 1; }
+      outside = true;
+    } else if (i >= startDow + daysInMonth) {
+      dayNum = i - (startDow + daysInMonth) + 1;
+      m = month + 1;
+      if (m > 11) { m = 0; y += 1; }
+      outside = true;
+    } else {
+      dayNum = i - startDow + 1;
+    }
+
+    const key = makeDayKey(y, m, dayNum);
+    const dayObj = state.days && state.days[key];
+    const done = !!(dayObj && Array.isArray(dayObj.habits) && dayObj.habits[0]);
+    if (!outside && done) monthDone += 1;
+
+    const isToday = key === todayStr;
+    const classes = ['cal-day'];
+    if (outside) classes.push('outside');
+    if (isToday) classes.push('today');
+    if (done) classes.push('done');
+
+    html += `
+      <div class="${classes.join(' ')}">
+        <div class="cal-day-top">
+          <span class="cal-day-num">${isToday ? 'Hoje · ' : ''}${dayNum}</span>
+          ${isToday ? '<span class="pill" style="padding:1px 6px;font-size:9px">HOJE</span>' : ''}
+        </div>
+        <button type="button" class="cal-chip ${done ? 'done' : ''}" data-cal-day="${key}" aria-pressed="${done}">
+          <span class="cal-box">${done ? '✓' : ''}</span>
+          <span>Treinar</span>
+        </button>
+        ${!done && !outside ? '<span class="cal-tag">ALTA</span>' : ''}
+      </div>
+    `;
+  }
+
+  grid.innerHTML = html;
+  if (countEl) countEl.textContent = `${monthDone} dia(s) treinados`;
+}
+
 function render() {
   const d = todayData(), dg = getDailyGoals();
   const pages = d.pages || 0, study = d.study || 0;
@@ -1050,6 +1033,7 @@ function render() {
   const sumSleep = document.getElementById('sumSleep');
   if (sumSleep) sumSleep.textContent = h.sleepHours ? `${Number(h.sleepHours).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} h` : '0,0 h';
 
+  renderWorkoutCalendar();
   renderHealth();
   syncSettingsForm();
   applyVisibility();
@@ -1155,7 +1139,6 @@ document.addEventListener('click', e => {
     const act = actionBtn.dataset.action;
     if (act === 'open-settings') { syncSettingsForm(); applyVisibility(); document.getElementById('settingsModal').classList.add('open'); }
     else if (act === 'test-notif') testNotification();
-    else if (act === 'lock-account') lockAccount();
     else if (act === 'record-snapshot') recordSnapshot(true);
     return;
   }
@@ -1179,7 +1162,23 @@ document.addEventListener('click', e => {
     d.water = 0; d.waterLog = []; save();
   }
   const h = e.target.closest('[data-habit]');
-  if (h && +h.dataset.habit === 0) { const d = todayData(); d.habits[0] = !d.habits[0]; state.monthly.workouts += d.habits[0] ? 1 : -1; save(); }
+  const calDay = e.target.closest('[data-cal-day]');
+  if (calDay) { toggleWorkoutDay(calDay.dataset.calDay); return; }
+  if (e.target.id === 'calPrevMonth') {
+    calCursor.month -= 1;
+    if (calCursor.month < 0) { calCursor.month = 11; calCursor.year -= 1; }
+    renderWorkoutCalendar(); return;
+  }
+  if (e.target.id === 'calNextMonth') {
+    calCursor.month += 1;
+    if (calCursor.month > 11) { calCursor.month = 0; calCursor.year += 1; }
+    renderWorkoutCalendar(); return;
+  }
+  if (e.target.id === 'calTodayBtn') {
+    const n = new Date(); calCursor = { year: n.getFullYear(), month: n.getMonth() };
+    renderWorkoutCalendar(); return;
+  }
+  if (h && +h.dataset.habit === 0) { const d = todayData(); d.habits[0] = !d.habits[0]; recountMonthlyWorkouts(); save(); }
   const p = e.target.closest('[data-pages]'); if (p) { const a = +p.dataset.pages; todayData().pages += a; state.monthly.pages += a; save(); }
   const s = e.target.closest('[data-study]'); if (s) { const a = +s.dataset.study; todayData().study += a; state.monthly.study += a; save(); }
 });
@@ -1223,31 +1222,8 @@ document.addEventListener('input', e => {
     syncSettingsForm();
   }
 });
-document.querySelectorAll('#authTabs button').forEach(b => b.addEventListener('click', () => setAuthMode(b.dataset.authmode)));
-['authName', 'authPass', 'authPassConfirm'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('input', updateAuthRules); });
-document.getElementById('authForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const errEl = document.getElementById('authError'), btn = document.getElementById('authSubmitBtn');
-  errEl.textContent = '';
-  const nameDisplay = (document.getElementById('authName').value || '').trim().replace(/\s+/g, ' ');
-  const pw = document.getElementById('authPass').value || '';
-  btn.disabled = true;
-  try {
-    const res = authMode === 'register' ? await mindynaCloud.register(nameDisplay, pw) : await mindynaCloud.login(nameDisplay, pw);
-    state.settings.userName = res.displayName; localStorage.setItem(KEY, JSON.stringify(state));
-    hideAuthGate(); render(); toast(`Bem-vindo, ${res.displayName}`);
-  } catch (err) { errEl.textContent = String((err && err.message) || err || 'Falha na autenticação.'); }
-  finally { btn.disabled = false; }
-});
-
 render();
 renderFinance();
-(async () => {
-  try {
-    const user = await mindynaCloud.getSessionUser();
-    if (user) { await mindynaCloud.pullState().catch(() => {}); hideAuthGate(); return; }
-  } catch {}
-  showAuthGate('login');
-})();</script>
+</script>
 </body>
 </html>
